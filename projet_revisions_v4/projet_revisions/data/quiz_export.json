@@ -1,0 +1,4026 @@
+{
+ "config": {
+  "prenom": "Sauryanne",
+  "rewards": [
+   {
+    "need": 75,
+    "icon": "🎟️",
+    "title": "Une sortie rien que pour vous deux",
+    "type": "text",
+    "text": "Dis à ton amoureux si tu veux une surprise pour le nouvel an ou si tu veux planifier avec lui."
+   },
+   {
+    "need": 90,
+    "icon": "🎁",
+    "title": "La vraie surprise",
+    "type": "text",
+    "text": "La VRAIE surprise : envoie une capture de ce message à ton chéri et tu auras ton cadeau (s’il est prêt)."
+   }
+  ]
+ },
+ "groupes": [
+  {
+   "id": "stat",
+   "name": "Statistiques",
+   "emoji": "📊",
+   "c": "#e8517f"
+  },
+  {
+   "id": "sd",
+   "name": "Systèmes dynamiques",
+   "emoji": "🌀",
+   "c": "#7c5cff"
+  },
+  {
+   "id": "ihm",
+   "name": "IHM",
+   "emoji": "🖱️",
+   "c": "#14a6a0"
+  },
+  {
+   "id": "ia",
+   "name": "Bases de l’IA",
+   "emoji": "🤖",
+   "c": "#f08a24"
+  }
+ ],
+ "quiz": [
+  {
+   "id": "stat",
+   "groupe": "stat",
+   "nom": "Statistiques",
+   "emoji": "📊",
+   "sujet": null,
+   "questions": [
+    {
+     "question": "Ligne type:duree : que teste-t-on, et que conclure (α = 5 %) ?",
+     "options": [
+      "H0 : βij = 0 pour tout (i, j), rejetée : interaction significative",
+      "H0 : αtype = 0 pour tout i, non rejetée : type sans effet",
+      "H0 : le modèle est inutile, rejetée : modèle utile",
+      "H0 : résidus normaux, non rejetée : normalité validée"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "H0 : βij = 0 pour tout (i, j), rejetée : interaction significative",
+     "explication": "La ligne d’interaction teste H0 : ∀(i,j) βij = 0. Avec une p-value ≈ 0, on rejette H0 : le modèle ne peut pas être simplifié sans perte d’information.",
+     "image": null,
+     "contexte": "            Df Sum Sq Mean Sq F value   Pr(>F)\ntype         1  10165   10165  520.04  < 2e-16 ***\nduree        2   5753    2877  147.18  < 2e-16 ***\ntype:duree   2   2344    1172   59.96 1.93e-14 ***\nResiduals   54   1055      20"
+    },
+    {
+     "question": "Cette ligne de l’ANOVA du modèle avec interaction donne p = 0,733. Que fait le statisticien ?",
+     "options": [
+      "Il retire l’interaction et passe à un modèle additif",
+      "Il garde l’interaction et ajoute un troisième facteur",
+      "Il retire le facteur police et refait l’analyse",
+      "Il conclut que le modèle est inutile et l’abandonne"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Il retire l’interaction et passe à un modèle additif",
+     "explication": "p = 73 % > 5 % : on ne rejette pas H0 (interaction nulle). On simplifie vers le modèle sans interaction, puis on réexamine les effets de chaque facteur.",
+     "image": null,
+     "contexte": "paragraphe:police   2     12       6   0.311    0.733"
+    },
+    {
+     "question": "Que représente l’intercept (80,198) ?",
+     "options": [
+      "Le score moyen estimé du groupe de calage",
+      "Le score moyen estimé de tous les usagers",
+      "L’effet moyen du facteur sexe sur le score",
+      "Le score maximal observé dans le groupe de calage"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Le score moyen estimé du groupe de calage",
+     "explication": "R cale le modèle sur le premier niveau de chaque facteur : ici (1-fluide, F). L’intercept estime la moyenne µ de ce groupe.",
+     "image": null,
+     "contexte": "                           Estimate Std. Error t value Pr(>|t|)\n(Intercept)                  80.198      1.563  51.300  < 2e-16 ***\ncirculation2-normale         -2.990      2.211  -1.352    0.179\ncirculation3-dense          -35.131      2.211 -15.890  < 2e-16 ***\nsexeH                        -3.267      2.211  -1.478    0.142\ncirculation2-normale:sexeH  -20.341      3.127  -6.506 2.14e-09 ***\ncirculation3-dense:sexeH     -3.902      3.127  -1.248    0.215"
+    },
+    {
+     "question": "Score moyen estimé d’une femme en circulation dense (arrondi au dixième) ?",
+     "options": [
+      "45,1",
+      "10,1",
+      "41,8",
+      "76,9"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "45,1",
+     "explication": "Femme = niveau de calage du sexe, donc pas d’interaction : 80,198 − 35,131 ≈ 45,1.",
+     "image": null,
+     "contexte": "lm(score~circulation*sexe), 20 usagers par groupe\n                           Estimate Std.Error t value Pr(>|t|)\n(Intercept)                  80.198     1.563  51.300  < 2e-16 ***\ncirculation2-normale         -2.990     2.211  -1.352    0.179\ncirculation3-dense          -35.131     2.211 -15.890  < 2e-16 ***\nsexeH                        -3.267     2.211  -1.478    0.142\ncirculation2-normale:sexeH  -20.341     3.127  -6.506 2.14e-09 ***\ncirculation3-dense:sexeH     -3.902     3.127  -1.248    0.215\n\nLigne concernée :\ncirculation3-dense          -35.131      2.211 -15.890  < 2e-16 ***"
+    },
+    {
+     "question": "En circulation fluide, hommes et femmes diffèrent-ils significativement ?",
+     "options": [
+      "Non : p = 14,2 % > 5 %, écart non significatif",
+      "Oui : l’écart de 3,3 points est significatif à 5 %",
+      "Non : il faut d’abord un test de Bartlett pour conclure",
+      "Oui : l’intercept étant significatif, l’écart l’est aussi"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Non : p = 14,2 % > 5 %, écart non significatif",
+     "explication": "Le test de Student sur αH a une p-value de 14,2 %, supérieure à 5 % : on ne rejette pas H0 : αH = 0.",
+     "image": null,
+     "contexte": "lm(score~circulation*sexe), 20 usagers par groupe\n                           Estimate Std.Error t value Pr(>|t|)\n(Intercept)                  80.198     1.563  51.300  < 2e-16 ***\ncirculation2-normale         -2.990     2.211  -1.352    0.179\ncirculation3-dense          -35.131     2.211 -15.890  < 2e-16 ***\nsexeH                        -3.267     2.211  -1.478    0.142\ncirculation2-normale:sexeH  -20.341     3.127  -6.506 2.14e-09 ***\ncirculation3-dense:sexeH     -3.902     3.127  -1.248    0.215\n\nLigne concernée :\nsexeH   -3.267   2.211   -1.478   0.142"
+    },
+    {
+     "question": "Que conclure de ce test sur les résidus (α = 5 %) ?",
+     "options": [
+      "H0 non rejetée : normalité des résidus validée",
+      "H0 rejetée : les résidus ne sont pas normaux",
+      "H0 non rejetée : les variances sont homogènes",
+      "H0 rejetée : le modèle explique 89 % de la variabilité"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "H0 non rejetée : normalité des résidus validée",
+     "explication": "H0 : les résidus suivent une loi normale. p = 89 % > 5 % : on ne rejette pas H0. Cette hypothèse est nécessaire à la validité des tests de Fisher et de Student.",
+     "image": null,
+     "contexte": "Shapiro-Wilk normality test\nW = 0.9972, p-value = 0.8933"
+    },
+    {
+     "question": "Que représentent lwr et upr dans ce predict(..., interval=\"prediction\")  ?",
+     "options": [
+      "Intervalle de prédiction à 95 % pour une nouvelle observation",
+      "Intervalle de confiance à 95 % du coefficient de Murder",
+      "Minimum et maximum observés dans les données",
+      "Bornes de l’intervalle de confiance du R² à 95 %"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Intervalle de prédiction à 95 % pour une nouvelle observation",
+     "explication": "fit est la prédiction ponctuelle ; lwr et upr encadrent, à 95 %, la valeur d’une nouvelle observation de ces caractéristiques (intervalle de prédiction).",
+     "image": null,
+     "contexte": "        fit      lwr      upr\n1  71.85724 70.23526 73.47921"
+    },
+    {
+     "question": "Que penser de ce modèle ?",
+     "options": [
+      "Utile selon Fisher, mais environ 46 % de variabilité inexpliquée",
+      "Inutile, car le R² est loin de la valeur 1",
+      "Parfait, car la p-value de Fisher est très petite",
+      "Il explique 54 % des pilotes de l’échantillon"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Utile selon Fisher, mais environ 46 % de variabilité inexpliquée",
+     "explication": "Le test de Fisher rejette H0 (modèle utile). Le R² de 54 % est correct sans être excellent : d’autres facteurs (âge, expérience…) pourraient expliquer le reste.",
+     "image": null,
+     "contexte": "Multiple R-squared: 0.5421, Adjusted R-squared: 0.5302\nF-statistic: 45.77 on 3 and 116 DF, p-value: < 2.2e-16"
+    }
+   ]
+  },
+  {
+   "id": "a2023",
+   "groupe": "stat",
+   "nom": "Stats · Annale 2023",
+   "emoji": "📝",
+   "sujet": "ANOVA type (T1,T2) x duree (D1,D2,D3), 10 eleves/groupe, eval sur 100\nboxplots : T1 = 37, 35, 62 ; T2 = 56, 78, 78 (D1,D2,D3)\n\naov(eval~type*duree)       Df  F value  Pr(>F)\ntype                        1   520.04  <2e-16   (A4)\nduree                       2   147.18  <2e-16   (A3)\ntype:duree                  2    59.96  1.93e-14 (A2)\n\nlm(eval~type*duree)      Estimate  Pr(>|t|)\n(Intercept)                36.716   <2e-16   (A8)\ntypeT2                     19.339   1.49e-13 (A9)\ndureeD2                    -2.112   0.290    (A10)\ndureeD3                    25.947   <2e-16\ntypeT2:dureeD2             24.209   8.68e-12 (A11)\ntypeT2:dureeD3             -4.132   0.145\nResidual standard error: 4.421 on 54 df\nMultiple R-squared: 0.9454\nF-statistic: 186.9 on 5 and 54 DF, p < 2.2e-16 (A5)\nShapiro-Wilk p = 0.9599 (A6) | Bartlett p = 0.3946 (A7)",
+   "questions": [
+    {
+     "question": "Figure 1.B : les lignes T1 et T2 ne sont pas parallèles. Que suggère-t-on ?",
+     "options": [
+      "Une interaction type × durée probable",
+      "Aucun effet du type de formation",
+      "Des variances très différentes entre groupes",
+      "Des résidus qui ne suivent pas une loi normale"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Une interaction type × durée probable",
+     "explication": "Le non-parallélisme suggère visuellement une interaction.",
+     "image": "f2023",
+     "contexte": null
+    },
+    {
+     "question": "Quel modèle est estimé par aov(eval~type*duree) ?",
+     "options": [
+      "ANOVA à 2 facteurs avec interaction",
+      "ANOVA à 2 facteurs sans interaction",
+      "Régression linéaire multiple à 2 variables",
+      "ANOVA à 1 facteur avec 6 niveaux"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "ANOVA à 2 facteurs avec interaction",
+     "explication": "type*duree = effets principaux + interaction, calage sur (T1, D1).",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Ligne A2 (p = 1,93e-14) : que teste-t-on et que conclure ?",
+     "options": [
+      "H0 : tous les βij sont nuls, rejetée",
+      "H0 : αtype = 0 pour tout i, non rejetée",
+      "H0 : le modèle est inutile, rejetée",
+      "H0 : les résidus sont normaux, non rejetée"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "H0 : tous les βij sont nuls, rejetée",
+     "explication": "On rejette l’absence d’interaction : on garde le modèle complet.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Ligne A3 (durée, p ≈ 0) : conclusion ?",
+     "options": [
+      "La durée a un effet significatif sur la note",
+      "La durée n’a pas d’effet significatif sur la note",
+      "Il n’y a pas d’interaction entre type et durée",
+      "Le modèle est inutile pour expliquer la note"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "La durée a un effet significatif sur la note",
+     "explication": "H0 : ∀j αj = 0 est rejetée fortement.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Ligne A5 (p < 2,2e-16) : quel test est-ce ?",
+     "options": [
+      "Test de Fisher de significativité du modèle",
+      "Test de Student sur le coefficient de l’intercept",
+      "Test de Shapiro-Wilk sur la normalité des résidus",
+      "Test de Bartlett sur l’égalité des variances"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Test de Fisher de significativité du modèle",
+     "explication": "Test de Fisher global : le modèle est utile.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Ligne A6 (Shapiro-Wilk, p = 0,96) : conclusion ?",
+     "options": [
+      "On ne rejette pas H0 : normalité validée",
+      "On rejette H0 : résidus non normaux",
+      "On ne rejette pas H0 : variances égales",
+      "On rejette H0 : interaction significative"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "On ne rejette pas H0 : normalité validée",
+     "explication": "p > 5 % : la normalité n’est pas rejetée, ce qui valide les tests F et t.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Ligne A7 (Bartlett, p = 0,39) : conclusion ?",
+     "options": [
+      "Variances inégales",
+      "Homoscédasticité acceptée (H0 : toutes les variances égales non rejetée)",
+      "Normalité rejetée",
+      "Modèle inutile"
+     ],
+     "bonne_reponse_index": 1,
+     "bonne_reponse": "Homoscédasticité acceptée (H0 : toutes les variances égales non rejetée)",
+     "explication": "p > 5 % : on garde l’égalité des variances.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Qualité du modèle ?",
+     "options": [
+      "Très bonne : R² = 94,5 % et s faible",
+      "Médiocre : R² trop élevé pour être fiable",
+      "Mauvaise : s est différent de zéro",
+      "Impossible à juger sans le test de Bartlett"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Très bonne : R² = 94,5 % et s faible",
+     "explication": "R² élevé, s faible face à l’étendue des notes, normalité et homoscédasticité OK.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Ligne A8 : quel paramètre est estimé ?",
+     "options": [
+      "L’intercept µ, moyenne du groupe (T1, D1)",
+      "L’effet différentiel αT2 du type T2",
+      "La moyenne générale de toutes les notes",
+      "L’écart-type σ du terme d’erreur"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "L’intercept µ, moyenne du groupe (T1, D1)",
+     "explication": "Calage sur le premier niveau de chaque facteur.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Ligne A9 (αT2 = +19,3, p ≈ 0) : conclusion ?",
+     "options": [
+      "Passer de T1 à T2 augmente la note d’environ 19",
+      "Passer de T1 à T2 ne change pas la note",
+      "Passer de T2 à T1 augmente la note d’environ 19",
+      "L’effet du type T2 n’est pas significatif"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Passer de T1 à T2 augmente la note d’environ 19",
+     "explication": "H0 : αT2 = 0 rejetée.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Ligne A10 (αD2 = −2,1, p = 0,29) : conclusion ?",
+     "options": [
+      "Pas d’écart significatif entre D1 et D2 en T1",
+      "Baisse significative de 2,1 points entre D1 et D2",
+      "Interaction significative entre type et durée",
+      "Le modèle est inutile pour la durée"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Pas d’écart significatif entre D1 et D2 en T1",
+     "explication": "p > 5 % : on ne rejette pas H0 : αD2 = 0.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Ligne A11 (βT2,D2 = +24,2, p ≈ 0) : conclusion ?",
+     "options": [
+      "Interaction significative entre T2 et D2",
+      "Effet significatif du type seul, sans interaction",
+      "Effet non significatif de la durée D2 en T2",
+      "Effet significatif de la durée D3 uniquement"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Interaction significative entre T2 et D2",
+     "explication": "On rejette H0 : βT2,D2 = 0.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Estimation de la moyenne pour (T2, D2) ?",
+     "options": [
+      "34,6",
+      "78,1",
+      "56,0",
+      "60,8"
+     ],
+     "bonne_reponse_index": 1,
+     "bonne_reponse": "78,1",
+     "explication": "36,7 + 19,3 − 2,1 + 24,2 = 78,1.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Les moyennes de (T1,D1) = 36,7 et (T1,D2) = 34,6 diffèrent-elles significativement ?",
+     "options": [
+      "Non : αD2 n’est pas significativement non nul",
+      "Oui : la différence de 2,1 est significative",
+      "Impossible à dire sans test supplémentaire",
+      "Oui : à cause de l’interaction entre les facteurs"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Non : αD2 n’est pas significativement non nul",
+     "explication": "L’écart en T1 est αD2, p = 29 %.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Estimation pour (T2, D3) ?",
+     "options": [
+      "77,8",
+      "82,0",
+      "62,6",
+      "81,9"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "77,8",
+     "explication": "36,7 + 19,3 + 25,9 − 4,1 = 77,8.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Quels formats recommander ?",
+     "options": [
+      "T2 avec D2 ou D3, d’environ 78 points",
+      "T1 avec D1, qui obtient les meilleures notes",
+      "T1 avec D3, d’environ 62 points",
+      "T2 avec D1, d’environ 56 points"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "T2 avec D2 ou D3, d’environ 78 points",
+     "explication": "Les deux meilleures moyennes sont (T2,D2) et (T2,D3).",
+     "image": null,
+     "contexte": null
+    }
+   ]
+  },
+  {
+   "id": "a2024",
+   "groupe": "stat",
+   "nom": "Stats · Annale 2024",
+   "emoji": "📝",
+   "sujet": "ANOVA circulation (fluide, normale, dense) x sexe (F,H), 20 usagers/groupe, score 0-100\nmoyennes : F = 80, 77, 45 ; H = 77, 54, 38\n\naov(score~circulation*sexe)  Df  F value  Pr(>F)\ncirculation                   2   289.23  <2e-16   (A3)\nsexe                          1    79.04  1.05e-14\ncirculation:sexe              2    23.84  2.24e-09 (A2)\n\nlm                                Estimate  Pr(>|t|)\n(Intercept)                         80.198  <2e-16   (A5)\ncirculation2-normale                -2.990  0.179    (A6)\ncirculation3-dense                 -35.131  <2e-16   (A7)\nsexeH                               -3.267  0.142    (A8)\ncirculation2-normale:sexeH         -20.341  2.14e-09 (A9)\ncirculation3-dense:sexeH            -3.902  0.215    (A10)\nResidual standard error: 6.991 on 114 df\nMultiple R-squared: 0.8608\nF-statistic: 141 on 5 and 114 DF, p < 2.2e-16 (A4)",
+   "questions": [
+    {
+     "question": "Figure 1.B : lignes F et H non parallèles. Que suggère-t-on ?",
+     "options": [
+      "Une interaction circulation × sexe probable",
+      "Pas d’effet de la circulation sur le score",
+      "Un problème de normalité des résidus",
+      "Des variances égales dans tous les groupes"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Une interaction circulation × sexe probable",
+     "explication": "Le non-parallélisme suggère une interaction.",
+     "image": "f2024",
+     "contexte": null
+    },
+    {
+     "question": "Modèle de la ligne A1 ?",
+     "options": [
+      "ANOVA à 2 facteurs avec interaction",
+      "ANOVA à 2 facteurs sans interaction",
+      "Régression linéaire multiple à 5 variables",
+      "ANOVA à 1 facteur avec 3 niveaux"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "ANOVA à 2 facteurs avec interaction",
+     "explication": "Y = µ + αcirculation + αsexe + β + ε.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Ligne A2 (interaction, p = 2,24e-09) ?",
+     "options": [
+      "H0 : tous les βij sont nuls, rejetée",
+      "H0 : tous les βij sont nuls, non rejetée",
+      "H0 : les résidus sont normaux, rejetée",
+      "H0 : le modèle est inutile, non rejetée"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "H0 : tous les βij sont nuls, rejetée",
+     "explication": "Le modèle n’est pas simplifiable.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Ligne A3 (circulation, p ≈ 0) ?",
+     "options": [
+      "La circulation a un effet significatif",
+      "La circulation n’a pas d’effet significatif",
+      "L’interaction est nulle entre les facteurs",
+      "Seul le sexe a un effet significatif"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "La circulation a un effet significatif",
+     "explication": "Effet global de la circulation significatif.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Ligne A4 : quel test ?",
+     "options": [
+      "Test de Fisher de significativité du modèle",
+      "Test de Student sur l’intercept du modèle",
+      "Test de Bartlett sur l’égalité des variances",
+      "Test de Shapiro-Wilk sur les résidus"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Test de Fisher de significativité du modèle",
+     "explication": "F = 141, p ≈ 0 : le modèle est utile.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Qualité du modèle ?",
+     "options": [
+      "Bonne : R² = 86 %, à compléter par Shapiro et Bartlett",
+      "Mauvaise : R² trop faible pour conclure",
+      "Parfaite : aucune vérification supplémentaire utile",
+      "Inutile : le test de Fisher est non significatif"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Bonne : R² = 86 %, à compléter par Shapiro et Bartlett",
+     "explication": "Aucun test de Shapiro ni de Bartlett n’est fourni.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Ligne A5 : intercept = 80,2 ?",
+     "options": [
+      "Score moyen d’une femme en circulation fluide",
+      "Score moyen de tous les usagers du test",
+      "Effet moyen du facteur sexe sur le score",
+      "Score moyen d’un homme en circulation fluide"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Score moyen d’une femme en circulation fluide",
+     "explication": "Moyenne du groupe (1-fluide, F).",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Ligne A6 (αnormale = −3,0, p = 0,18) ?",
+     "options": [
+      "Baisse non significative entre fluide et normale",
+      "Baisse significative entre fluide et normale",
+      "Interaction significative avec le sexe",
+      "Effet significatif du sexe en circulation normale"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Baisse non significative entre fluide et normale",
+     "explication": "p > 5 % : H0 : α = 0 conservée.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Ligne A7 (αdense = −35,1, p ≈ 0) ?",
+     "options": [
+      "Baisse significative d’environ 35 points",
+      "Baisse non significative d’environ 35 points",
+      "Hausse significative d’environ 35 points",
+      "Interaction significative avec le sexe"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Baisse significative d’environ 35 points",
+     "explication": "On rejette H0 : αdense = 0.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Ligne A8 (αH = −3,3, p = 0,14) ?",
+     "options": [
+      "Hommes significativement moins accepteurs en fluide",
+      "Écart H–F non significatif en fluide",
+      "Interaction significative",
+      "Normalité rejetée"
+     ],
+     "bonne_reponse_index": 1,
+     "bonne_reponse": "Écart H–F non significatif en fluide",
+     "explication": "p > 5 % : pas d’écart significatif en fluide.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Ligne A9 (βnormale,H = −20,3, p ≈ 0) ?",
+     "options": [
+      "Interaction significative : les hommes chutent en normale",
+      "Effet non significatif du sexe en circulation normale",
+      "Effet significatif de la densité de circulation",
+      "Effet significatif du sexe en circulation fluide"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Interaction significative : les hommes chutent en normale",
+     "explication": "Cette interaction « corrige » l’effet non significatif du sexe.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Ligne A10 (βdense,H = −3,9, p = 0,215) ?",
+     "options": [
+      "Significatif",
+      "Non significatif",
+      "Égal à αH",
+      "Plus fort que A9"
+     ],
+     "bonne_reponse_index": 1,
+     "bonne_reponse": "Non significatif",
+     "explication": "p > 5 % : on conserve H0.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Score moyen estimé d’un homme en circulation dense (arrondi au dixième) ?",
+     "options": [
+      "37,9",
+      "45,1",
+      "41,8",
+      "76,9"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "37,9",
+     "explication": "80,2 − 3,3 − 35,1 − 3,9 ≈ 37,9.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Quelles analyses supplémentaires pour valider ?",
+     "options": [
+      "Shapiro-Wilk et test de Bartlett",
+      "Aucune, l’étude est déjà complète",
+      "Un second test de Fisher sur le modèle",
+      "Un nouvel ANOVA sans le facteur sexe"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Shapiro-Wilk et test de Bartlett",
+     "explication": "Ces hypothèses sous-tendent les tests F et t.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Conclusion grand public ?",
+     "options": [
+      "Bonne en fluide, plus faible pour les hommes en normale, faible en dense",
+      "Bonne en dense, faible en fluide, sans différence entre les sexes",
+      "Faible pour les femmes en normale, bonne pour les hommes partout",
+      "Identique dans les trois conditions de circulation, pour les deux sexes"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Bonne en fluide, plus faible pour les hommes en normale, faible en dense",
+     "explication": "D’après le tableau des moyennes estimées.",
+     "image": null,
+     "contexte": null
+    }
+   ]
+  },
+  {
+   "id": "a2022",
+   "groupe": "stat",
+   "nom": "Stats · Annale 2022",
+   "emoji": "📝",
+   "sujet": "Temps de lecture (dyslexie) : paragraphe (J, NonJ) x police (P1,P2,P3), 30/groupe\nboxplots : J = 207, 208, 187 ; NonJ = 162, 162, 141\n\nModele A1 (interaction) : paragraphe:police  F = 0.311  p = 0.733 (a1)\nModele A2 (additif) : paragraphe F = 4903 (a2) ; police F = 447 (a3), p < 2e-16\n\nsummary(A2)           Estimate  Pr(>|t|)\n(Intercept)           208.2757  <2e-16 (a5)\nparagrapheNonJ        -46.2468  <2e-16 (a6)\npoliceP2                0.1581  0.845  (a7)\npoliceP3              -20.8731  <2e-16\nResidual standard error: 4.43 on 176 df | R2 = 0.9705\nF-statistic: 1933 on 3 and 176 DF, p < 2.2e-16 (a4)\nShapiro p = 0.7736 (a8) | Bartlett p = 0.881 (a9)",
+   "questions": [
+    {
+     "question": "Figure 2 : lignes J et NonJ quasi parallèles. Que suggère-t-on ?",
+     "options": [
+      "Pas d’interaction entre paragraphe et police",
+      "Une forte interaction entre paragraphe et police",
+      "Des variances inégales entre les groupes",
+      "Une normalité des résidus non vérifiée"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Pas d’interaction entre paragraphe et police",
+     "explication": "Le parallélisme suggère l’absence d’interaction.",
+     "image": "f2022",
+     "contexte": null
+    },
+    {
+     "question": "Ligne a1 (p = 0,733) ?",
+     "options": [
+      "H0 : tous les βij sont nuls, non rejetée",
+      "H0 : tous les βij sont nuls, rejetée",
+      "H0 : le modèle est inutile, non rejetée",
+      "H0 : αpolice = 0 pour tout j, rejetée"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "H0 : tous les βij sont nuls, non rejetée",
+     "explication": "p > 5 %.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Pourquoi passer du modèle A1 au modèle A2 ?",
+     "options": [
+      "L’interaction est non significative, on simplifie",
+      "L’interaction est significative, on la renforce",
+      "Le R² est trop élevé, on le réduit",
+      "On veut tester la normalité des résidus"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "L’interaction est non significative, on simplifie",
+     "explication": "On retire les interactions inutiles.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Lignes a2 et a3 (p ≈ 0) ?",
+     "options": [
+      "Chacun des deux facteurs a un effet significatif",
+      "Aucun des deux facteurs n’a d’effet significatif",
+      "Seule la police a un effet significatif",
+      "Seul le paragraphe a un effet significatif"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Chacun des deux facteurs a un effet significatif",
+     "explication": "H0 : α = 0 rejetée pour les deux facteurs.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Ligne a4 ?",
+     "options": [
+      "Test de Fisher : le modèle est utile",
+      "Test de Student : l’intercept est nul",
+      "Test de Bartlett : variances inégales",
+      "Test de Shapiro : résidus non normaux"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Test de Fisher : le modèle est utile",
+     "explication": "H0 : modèle inutile rejetée.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Qualité du modèle A2 ?",
+     "options": [
+      "Très bonne : R² = 97 % et s = 4,4 s",
+      "Mauvaise : R² = 50 % seulement",
+      "Moyenne : s = 44 secondes",
+      "Non interprétable sans interaction"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Très bonne : R² = 97 % et s = 4,4 s",
+     "explication": "R² élevé et s faible face à 20 secondes d’étendue par boîte.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Ligne a5 : paramètre estimé ?",
+     "options": [
+      "Intercept µ, moyenne du groupe (J, P1)",
+      "Effet différentiel αNonJ du paragraphe",
+      "Écart-type σ du terme d’erreur",
+      "Effet différentiel αP3 de la police P3"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Intercept µ, moyenne du groupe (J, P1)",
+     "explication": "Calage sur (J, P1).",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Ligne a6 (−46 s, p ≈ 0) ?",
+     "options": [
+      "Sans justification, le temps baisse de 46 s environ",
+      "Sans justification, le temps augmente de 46 s environ",
+      "Avec justification, le temps baisse de 46 s environ",
+      "Sans justification, le temps ne change pas"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Sans justification, le temps baisse de 46 s environ",
+     "explication": "On rejette H0 : αNonJ = 0.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Ligne a7 (P2 vs P1, p = 0,845) ?",
+     "options": [
+      "Pas d’écart significatif : P1 et P2 équivalentes",
+      "P2 est significativement plus rapide que P1",
+      "P2 est significativement plus lente que P1",
+      "L’interaction P2 × paragraphe est significative"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Pas d’écart significatif : P1 et P2 équivalentes",
+     "explication": "p > 5 %.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "P3 vs P1 (−21 s, p ≈ 0) ?",
+     "options": [
+      "P3 réduit le temps de lecture d’environ 21 s",
+      "P3 augmente le temps de lecture d’environ 21 s",
+      "P3 est équivalente à P2 en temps de lecture",
+      "P3 n’a pas d’effet significatif sur le temps"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "P3 réduit le temps de lecture d’environ 21 s",
+     "explication": "On rejette H0 : αP3 = 0.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Pourquoi tester Shapiro (a8) et Bartlett (a9) ?",
+     "options": [
+      "Les tests F et t supposent normalité et variances égales",
+      "Ils servent à estimer l’écart-type σ du modèle",
+      "Ils servent à tester l’interaction des facteurs",
+      "Ils servent à comparer les polices P1 et P2"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Les tests F et t supposent normalité et variances égales",
+     "explication": "Les deux hypothèses sont validées.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Temps moyen estimé pour un texte non justifié en police P3 ?",
+     "options": [
+      "141 s",
+      "167 s",
+      "187 s",
+      "162 s"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "141 s",
+     "explication": "208 − 46 − 21 ≈ 141 s.",
+     "image": null,
+     "contexte": null
+    }
+   ]
+  },
+  {
+   "id": "a2021",
+   "groupe": "stat",
+   "nom": "Stats · Annale 2021",
+   "emoji": "📝",
+   "sujet": "ANOVA intensite (faible, forte) x couleur (bleu, rouge, vert), 50/groupe, note evaluation\nboxplots : faible ≈ 67 ; forte ≈ 62-63, quelle que soit la couleur\n\nModele A1 (interaction)    F value  Pr(>F)\nintensite                  429.93   <2e-16   (a1)\ncouleur                      0.2152  0.8065  (a2)\nintensite:couleur            1.0838  0.3397  (a3)\nModele A2 (additif) : couleur p = 0.8066\n\nModele A3 : lm(evaluation~intensite)\n(Intercept)      67.5169  <2e-16 (a4)\nintensiteforte   -4.9497  <2e-16 (a5)\nResidual standard error: 2.062 on 298 df\nMultiple R-squared: 0.5918\nF-statistic: 432 on 1 and 298 DF, p < 2.2e-16\nShapiro-Wilk p = 0.8933 (a6)",
+   "questions": [
+    {
+     "question": "Figure 1 : lignes faible/forte quasi parallèles, boxplots de même niveau pour les 3 couleurs. Que suggère-t-on ?",
+     "options": [
+      "Intensité influente, couleur sans effet, pas d’interaction",
+      "Interaction forte entre intensité et couleur",
+      "Couleur influente, intensité sans effet visible",
+      "Variances très différentes selon la couleur"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Intensité influente, couleur sans effet, pas d’interaction",
+     "explication": "Le parallélisme indique l’absence d’interaction ; seule l’intensité décale les boîtes.",
+     "image": "f2021",
+     "contexte": null
+    },
+    {
+     "question": "Modèle A1 ?",
+     "options": [
+      "ANOVA à 2 facteurs avec interaction",
+      "ANOVA à 1 facteur sans interaction",
+      "Régression multiple à 3 variables",
+      "ANOVA à 2 facteurs sans interaction"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "ANOVA à 2 facteurs avec interaction",
+     "explication": "Calage sur (faible, bleu).",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Ligne a1 (intensité, p ≈ 0) ?",
+     "options": [
+      "L’intensité a un effet significatif",
+      "L’intensité n’a pas d’effet significatif",
+      "L’interaction avec la couleur est significative",
+      "Le modèle est inutile pour l’évaluation"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "L’intensité a un effet significatif",
+     "explication": "L’intensité a un effet significatif.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Ligne a2 (couleur, p = 0,8065) ?",
+     "options": [
+      "La couleur n’a pas d’effet significatif",
+      "La couleur a un effet significatif",
+      "Il existe une interaction avec l’intensité",
+      "La normalité des résidus est rejetée"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "La couleur n’a pas d’effet significatif",
+     "explication": "p ≫ 5 %.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Ligne a3 (interaction, p = 0,34) ?",
+     "options": [
+      "Pas d’interaction significative entre les facteurs",
+      "Interaction significative entre les facteurs",
+      "Effet significatif de la couleur seule",
+      "Le modèle est inutile pour l’évaluation"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Pas d’interaction significative entre les facteurs",
+     "explication": "p > 5 % : on peut simplifier.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Pourquoi passer A1 → A2 → A3 ?",
+     "options": [
+      "On retire l’interaction puis la couleur, non significatives",
+      "On ajoute des variables pour augmenter le R²",
+      "On teste la normalité des résidus pas à pas",
+      "On retire l’intensité puis l’interaction ensuite"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "On retire l’interaction puis la couleur, non significatives",
+     "explication": "Simplification pas à pas des termes non significatifs.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Modèle A3 retenu ?",
+     "options": [
+      "Y = µ + αintensité + ε, calage sur « faible »",
+      "Y = µ + αcouleur + ε, calage sur « bleu »",
+      "Y = µ + β + ε, calage sur « faible »",
+      "Y = µ + αintensité + αcouleur + ε sans interaction"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Y = µ + αintensité + ε, calage sur « faible »",
+     "explication": "ANOVA à un facteur.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Qualité de A3 ?",
+     "options": [
+      "Correcte : R² = 59 %, mais 40 % inexpliqués",
+      "Parfaite : tous les tests sont significatifs",
+      "Mauvaise : le test de Fisher est non significatif",
+      "Inutile : l’intensité n’a pas d’effet significatif"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Correcte : R² = 59 %, mais 40 % inexpliqués",
+     "explication": "Fisher significatif, R² raisonnable.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Ligne a4 : paramètre estimé ?",
+     "options": [
+      "Intercept, moyenne du groupe « faible » ≈ 67,5",
+      "Effet différentiel αforte de l’intensité forte",
+      "Écart-type σ du terme d’erreur du modèle",
+      "Moyenne générale de toutes les évaluations"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Intercept, moyenne du groupe « faible » ≈ 67,5",
+     "explication": "µfaible ≈ 67,5.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Ligne a5 (αforte = −4,95, p ≈ 0) ?",
+     "options": [
+      "Intensité forte : évaluation plus basse d’environ 5 points",
+      "Intensité forte : évaluation plus haute d’environ 5 points",
+      "Intensité forte : effet non significatif sur l’évaluation",
+      "Couleur : effet significatif d’environ 5 points"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Intensité forte : évaluation plus basse d’environ 5 points",
+     "explication": "On rejette H0 : αforte = 0.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Ligne a6 (Shapiro, p = 0,89) ?",
+     "options": [
+      "Normalité des résidus validée",
+      "Normalité des résidus rejetée",
+      "Variances des groupes égales",
+      "Modèle utile pour l’évaluation"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Normalité des résidus validée",
+     "explication": "Hypothèse nécessaire aux tests de Fisher et de Student.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Quel test complémentaire auriez-vous fait ?",
+     "options": [
+      "Un test de Bartlett d’homoscédasticité",
+      "Un test de Fisher de significativité",
+      "Une régression linéaire multiple",
+      "Aucun test supplémentaire n’était nécessaire"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Un test de Bartlett d’homoscédasticité",
+     "explication": "L’homoscédasticité est aussi nécessaire à la théorie.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Estimation de l’évaluation moyenne en intensité faible, toutes couleurs confondues ?",
+     "options": [
+      "62,5",
+      "67,5",
+      "72,5",
+      "4,9"
+     ],
+     "bonne_reponse_index": 1,
+     "bonne_reponse": "67,5",
+     "explication": "C’est l’intercept µfaible ≈ 67,5.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Conclusion grand public ?",
+     "options": [
+      "Intensité faible préférée, couleur sans effet, R² ≈ 60 %",
+      "Couleur décisive, intensité sans effet, R² ≈ 60 %",
+      "Intensité forte préférée, couleur sans effet, R² ≈ 60 %",
+      "Tout est équivalent, aucun facteur n’agit, R² ≈ 0 %"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Intensité faible préférée, couleur sans effet, R² ≈ 60 %",
+     "explication": "Synthèse du modèle A3.",
+     "image": null,
+     "contexte": null
+    }
+   ]
+  },
+  {
+   "id": "a2020r",
+   "groupe": "stat",
+   "nom": "Stats · Annale 2020, régression",
+   "emoji": "📝",
+   "sujet": "Regression de Life.Exp sur 7 variables, 50 etats americains\n\nModele 1 (complet)    Estimate  Pr(>|t|)\n(Intercept)           70.94    <2e-16   (L4)\nPopulation           5.18e-05  0.0832\nIncome              -2.18e-05  0.9293\nIlliteracy           0.0338    0.9269\nMurder              -0.3011    8.68e-08 (L3)\nHS.Grad              0.0489    0.0420\nFrost               -0.005735  0.0752   (L2)\nArea                -7.4e-08   0.9649\nResidual standard error: 0.7448 on 42 df | R2 = 0.7362\nF-statistic: 16.74 on 7 and 42 DF, p = 2.534e-10 (L1)\n\nstep(res) : AIC initial -22.18, puis on retire Area (-24.18),\nIlliteracy (-26.17), Income (-28.16)\n\nModele 2 : Population + Murder + HS.Grad + Frost\ncoefficients : Population 5.014e-05, Murder -0.3001, HS.Grad 0.04658, Frost -0.005943\nR2 = 0.736 | s = 0.7197 | Population p = 0.052\nShapiro p = 0.525 | graphique des residus : aucune structure\npredict(Murder=8, HS.Grad=75, Frost=80, Population=4250)\n  fit 71.86 | lwr 70.24 | upr 73.48 (L5)",
+   "questions": [
+    {
+     "question": "Modèle théorique du Modèle 1 ?",
+     "options": [
+      "y = β0 + Σ βk xk + ε, avec ε normale",
+      "y = β0 + β1x1 + ε, avec ε normale",
+      "y = Σ βk xk sans terme d’erreur ε",
+      "y = µ + αi + ε, ANOVA à 2 facteurs"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "y = β0 + Σ βk xk + ε, avec ε normale",
+     "explication": "Régression linéaire multiple à 7 variables explicatives.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Ligne L1 (p = 2,5e-10) ?",
+     "options": [
+      "Test de Fisher : le modèle est utile",
+      "Test de Student : l’intercept est nul",
+      "Test de Shapiro : les résidus sont normaux",
+      "Test de Bartlett : variances égales"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Test de Fisher : le modèle est utile",
+     "explication": "Test de significativité globale du modèle.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Ligne L2 (Frost, p = 7,5 %) ?",
+     "options": [
+      "βFrost = 0 non rejetée : Frost peu utile",
+      "βFrost = 0 rejetée : Frost significatif",
+      "βFrost = 0 non rejetée : Frost très utile",
+      "βFrost = 0 rejetée : modèle inutile"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "βFrost = 0 non rejetée : Frost peu utile",
+     "explication": "p légèrement > 5 %.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Ligne L3 (Murder, p ≈ 0) ?",
+     "options": [
+      "βMurder = 0 rejetée : Murder utile",
+      "βMurder = 0 non rejetée : Murder inutile",
+      "βMurder = 0 rejetée : Murder sans effet",
+      "βMurder = 0 non rejetée : effet positif"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "βMurder = 0 rejetée : Murder utile",
+     "explication": "Le coefficient (−0,30) est fortement significatif.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Ligne L4 (intercept, p ≈ 0) ?",
+     "options": [
+      "β0 = 0 rejetée : on garde l’intercept",
+      "β0 = 0 non rejetée : on supprime l’intercept",
+      "β0 = 0 rejetée : l’intercept est nul",
+      "β0 = 0 non rejetée : l’intercept est interprétable"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "β0 = 0 rejetée : on garde l’intercept",
+     "explication": "On ne supprime généralement pas l’ordonnée à l’origine.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Pourquoi le statisticien n’est-il pas satisfait du Modèle 1 ?",
+     "options": [
+      "Il contient des variables potentiellement inutiles",
+      "Son R² est beaucoup trop faible",
+      "Le test de Fisher n’est pas significatif",
+      "Il contient trop peu de variables explicatives"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Il contient des variables potentiellement inutiles",
+     "explication": "Malgré R² = 73,6 %, plusieurs coefficients sont non significatifs.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Philosophie du critère AIC ?",
+     "options": [
+      "Compromis ajustement et simplicité : on minimise l’AIC",
+      "Maximiser le R² quel que soit le nombre de variables",
+      "Maximiser le nombre de variables du modèle",
+      "Minimiser uniquement l’écart-type résiduel σ"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Compromis ajustement et simplicité : on minimise l’AIC",
+     "explication": "Deux quantités en sens opposé.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Procédure step ici ?",
+     "options": [
+      "Descendante : on retire la variable donnant le plus petit AIC",
+      "Ascendante : on ajoute la variable donnant le plus petit AIC",
+      "Exhaustive : on teste tous les sous-modèles possibles",
+      "Aléatoire : on retire une variable tirée au hasard"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Descendante : on retire la variable donnant le plus petit AIC",
+     "explication": "Area : AIC = −24,18 < −22,18 (<none>).",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Modèle final retenu ?",
+     "options": [
+      "Population, Murder, HS.Grad, Frost",
+      "Toutes les variables du modèle complet",
+      "Murder seul, qui est le plus significatif",
+      "Income, Area, Illiteracy et Frost"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Population, Murder, HS.Grad, Frost",
+     "explication": "Les autres sont sorties pas à pas.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Pourquoi le Modèle 2 convient-il ?",
+     "options": [
+      "Fisher significatif, R² identique, résidus sans structure",
+      "R² bien meilleur et plus de variables significatives",
+      "Population très significative, Shapiro rejeté",
+      "Plus de variables que le modèle complet"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Fisher significatif, R² identique, résidus sans structure",
+     "explication": "Tous les voyants sont au vert.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Que dit un graphique de résidus sans structure ?",
+     "options": [
+      "Plus d’information à exploiter dans les résidus",
+      "Le modèle est faux et doit être refait",
+      "Les variances des résidus sont inégales",
+      "Les résidus sont corrélés entre eux"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Plus d’information à exploiter dans les résidus",
+     "explication": "Les résidus ressemblent à des réalisations de ε.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Ligne L5 : que sont fit, lwr, upr ?",
+     "options": [
+      "fit : prédiction ; lwr/upr : intervalle de prédiction à 95 %",
+      "fit : prédiction ; lwr/upr : intervalle de confiance de β",
+      "fit : moyenne observée ; lwr/upr : min et max de la base",
+      "fit : R² ; lwr/upr : R² ajusté et erreur"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "fit : prédiction ; lwr/upr : intervalle de prédiction à 95 %",
+     "explication": "Prédiction pour un état de ces caractéristiques (Murder=8, HS.Grad=75…).",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Signe des coefficients du Modèle 2 ?",
+     "options": [
+      "Population, HS.Grad positifs ; Murder, Frost négatifs",
+      "Murder positif, les autres coefficients négatifs",
+      "Tous les coefficients sont positifs",
+      "Tous les coefficients sont négatifs"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Population, HS.Grad positifs ; Murder, Frost négatifs",
+     "explication": "Plus de meurtres ou de froid : espérance de vie plus faible.",
+     "image": null,
+     "contexte": null
+    }
+   ]
+  },
+  {
+   "id": "a2020a",
+   "groupe": "stat",
+   "nom": "Stats · Annale 2020, ANOVA",
+   "emoji": "📝",
+   "sujet": "Stress de 120 pilotes, Vibration (V1,V2,V3) x Bruit (B1,B2), 20/groupe, score 0-10\nboxplots : V2 moins stressante ; B1 plus stressante que B2\n\nA1 (interaction)         F value  Pr(>F)\nVibration                  23.86   2.2e-09\nBruit                      90.68   3.6e-16\nVibration:Bruit             1.4617  0.2361 (A2)\nA2 (additif) : Vibration p = 2.387e-09 (A3) ; Bruit p = 3.826e-16 (A4)\nResiduals Mean Sq = 1.005\n\nsummary(A2)           Estimate  Pr(>|t|)\n(Intercept)            8.14488  <2e-16\nVibrationV2           -1.32085  3.8e-08\nVibrationV3            0.02932  0.896    (A6)\nBruitB2               -1.73592  3.83e-16 (A7)\nResidual standard error: 1.002 on 116 df | R2 = 0.5421\nF-statistic: 45.77 on 3 and 116 DF, p < 2.2e-16 (A5)\nShapiro p = 0.6409 (A8) | Bartlett p = 0.5705 (A9)",
+   "questions": [
+    {
+     "question": "Interaction plot : lignes B1 et B2 quasi parallèles. Que suggère-t-on ?",
+     "options": [
+      "Pas d’interaction ; V2 moins stressante, B1 plus stressante",
+      "Forte interaction ; V2 plus stressante, B1 moins stressante",
+      "Aucun effet : toutes les conditions sont équivalentes",
+      "Variances très différentes entre les six groupes"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Pas d’interaction ; V2 moins stressante, B1 plus stressante",
+     "explication": "Le parallélisme indique l’absence d’interaction.",
+     "image": "f2020",
+     "contexte": null
+    },
+    {
+     "question": "Modèle de la ligne A1 ?",
+     "options": [
+      "ANOVA à 2 facteurs avec interaction",
+      "ANOVA à 2 facteurs sans interaction",
+      "Régression linéaire simple sur le stress",
+      "ANOVA à 1 facteur avec 6 niveaux"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "ANOVA à 2 facteurs avec interaction",
+     "explication": "Calage sur (V1, B1).",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Ligne A2 (p = 0,236) : conclusion et suite ?",
+     "options": [
+      "βij nuls non rejetée : on passe au modèle additif",
+      "βij nuls rejetée : on garde l’interaction",
+      "Le bruit est non significatif : on le retire",
+      "Le modèle est inutile : on l’abandonne"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "βij nuls non rejetée : on passe au modèle additif",
+     "explication": "p > 5 % : simplification justifiée.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Ligne A3 (Vibration, p ≈ 0) ?",
+     "options": [
+      "La Vibration a un effet significatif sur le stress",
+      "La Vibration n’a pas d’effet sur le stress",
+      "Il existe une interaction Vibration × Bruit",
+      "Le modèle est inutile pour le stress"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "La Vibration a un effet significatif sur le stress",
+     "explication": "On conserve le facteur.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Ligne A4 (Bruit, p ≈ 0) ?",
+     "options": [
+      "Le Bruit a un effet significatif sur le stress",
+      "Le Bruit n’a pas d’effet sur le stress",
+      "Seul le Bruit n’agit pas sur le stress",
+      "Il existe une interaction Vibration × Bruit"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Le Bruit a un effet significatif sur le stress",
+     "explication": "H0 : ∀j αj = 0 rejetée.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Estimation sans biais de la variance σ² ?",
+     "options": [
+      "0,5421",
+      "s² = 1,005",
+      "1,002² ≈ 2",
+      "45,77"
+     ],
+     "bonne_reponse_index": 1,
+     "bonne_reponse": "s² = 1,005",
+     "explication": "Colonne Mean Sq de la ligne Residuals du modèle additif.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Ligne A5 ?",
+     "options": [
+      "Fisher : H0 « aucun facteur n’agit » rejetée",
+      "Student : H0 « l’intercept est nul » rejetée",
+      "Shapiro : H0 « résidus normaux » non rejetée",
+      "Bartlett : H0 « variances égales » non rejetée"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Fisher : H0 « aucun facteur n’agit » rejetée",
+     "explication": "Au moins un des deux facteurs a un impact.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Ligne A6 (V3 vs V1, p = 0,896) ?",
+     "options": [
+      "Pas d’écart significatif entre V3 et V1",
+      "V3 est nettement plus stressante que V1",
+      "V3 est nettement moins stressante que V1",
+      "Interaction significative entre V3 et le bruit"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Pas d’écart significatif entre V3 et V1",
+     "explication": "On ne rejette pas H0 : αV3 = 0.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Ligne A7 (αB2 = −1,74, p ≈ 0) ?",
+     "options": [
+      "Passer de B1 à B2 réduit le stress d’environ 1,7",
+      "Passer de B1 à B2 augmente le stress d’environ 1,7",
+      "Passer de B1 à B2 ne change pas le stress",
+      "L’effet de V2 est de 1,7 point"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Passer de B1 à B2 réduit le stress d’environ 1,7",
+     "explication": "H0 : αB2 = 0 rejetée.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Pourquoi le test de normalité (A8) est-il important ?",
+     "options": [
+      "La théorie des tests F et t repose sur la normalité de ε",
+      "Elle permet d’estimer l’écart-type σ du modèle",
+      "Elle permet de tester l’interaction entre facteurs",
+      "Elle n’est pas nécessaire pour un ANOVA"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "La théorie des tests F et t repose sur la normalité de ε",
+     "explication": "Ici p = 64 % : normalité validée.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Ligne A9 (Bartlett, p = 0,57) ?",
+     "options": [
+      "Variances inégales",
+      "Homoscédasticité validée (H0 : toutes les variances égales non rejetée)",
+      "Normalité rejetée",
+      "Interaction"
+     ],
+     "bonne_reponse_index": 1,
+     "bonne_reponse": "Homoscédasticité validée (H0 : toutes les variances égales non rejetée)",
+     "explication": "p > 5 %.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Que penser du modèle ?",
+     "options": [
+      "Convenable : R² = 54 % et hypothèses validées",
+      "Inutile : le Fisher n’est pas significatif",
+      "Parfait : le R² dépasse 50 % donc tout est expliqué",
+      "Faux : le R² est inférieur à 90 %"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Convenable : R² = 54 % et hypothèses validées",
+     "explication": "D’autres facteurs pourraient être ajoutés.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Estimation du stress moyen pour (V2, B1) ?",
+     "options": [
+      "8,1",
+      "6,8",
+      "6,4",
+      "9,4"
+     ],
+     "bonne_reponse_index": 1,
+     "bonne_reponse": "6,8",
+     "explication": "8,1 − 1,3 = 6,8.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Les scores (V1,B2) = 6,4 et (V3,B2) diffèrent-ils significativement ?",
+     "options": [
+      "Non : V3 et V1 ne diffèrent pas, donc 6,4 aussi",
+      "Oui : le bruit B2 sépare V1 et V3",
+      "Oui : V3 est plus stressante que V1",
+      "On ne peut pas savoir sans nouveau test"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Non : V3 et V1 ne diffèrent pas, donc 6,4 aussi",
+     "explication": "8,1 + 0* − 1,7 = 6,4.",
+     "image": null,
+     "contexte": null
+    }
+   ]
+  },
+  {
+   "id": "sd1",
+   "groupe": "sd",
+   "nom": "SD · Entraînement (TD)",
+   "emoji": "🌀",
+   "sujet": null,
+   "questions": [
+    {
+     "question": "uₙ₊₁ = 2uₙ + 3 : expression de uₙ ?",
+     "options": [
+      "uₙ = (u₀ + 3)·2ⁿ − 3",
+      "uₙ = (u₀ − 3)·2ⁿ + 3",
+      "uₙ = u₀·2ⁿ + 3",
+      "uₙ = (u₀ + 3)·3ⁿ − 2"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "uₙ = (u₀ + 3)·2ⁿ − 3",
+     "explication": "Point fixe −3 : uₙ + 3 est géométrique de raison 2. La suite diverge sauf si u₀ = −3.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "uₙ₊₁ = uₙ/3 + 7 : limite de la suite ?",
+     "options": [
+      "21/2",
+      "7",
+      "21",
+      "3/2"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "21/2",
+     "explication": "Point fixe : ℓ = ℓ/3 + 7 donne ℓ = 21/2, et la raison 1/3 est de module < 1.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "uₙ₊₂ = 4uₙ₊₁ − 3uₙ : résolvante et forme générale ?",
+     "options": [
+      "x² − 4x + 3 = 0, racines 1 et 3 : uₙ = λ₁ + λ₂·3ⁿ",
+      "x² − 4x − 3 = 0, racines 2 ± √7 : uₙ = λ₁(2+√7)ⁿ + λ₂(2−√7)ⁿ",
+      "x² − 4x + 3 = 0, racines 1 et 3 : uₙ = (λ₁ + nλ₂)·3ⁿ",
+      "x² + 4x − 3 = 0, racines −1 et −3 : uₙ = λ₁(−1)ⁿ + λ₂(−3)ⁿ"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "x² − 4x + 3 = 0, racines 1 et 3 : uₙ = λ₁ + λ₂·3ⁿ",
+     "explication": "1 est racine évidente (somme des coefficients nulle) ; l’autre racine vaut le produit, soit 3.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "uₙ₊₂ = 5uₙ₊₁ − 6uₙ : forme générale ?",
+     "options": [
+      "uₙ = λ₁·2ⁿ + λ₂·3ⁿ",
+      "uₙ = λ₁ + λ₂·6ⁿ",
+      "uₙ = (λ₁ + nλ₂)·2ⁿ",
+      "uₙ = λ₁·(−2)ⁿ + λ₂·(−3)ⁿ"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "uₙ = λ₁·2ⁿ + λ₂·3ⁿ",
+     "explication": "x² − 5x + 6 = (x − 2)(x − 3).",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "uₙ₊₂ = 6uₙ₊₁ − 9uₙ : forme générale ?",
+     "options": [
+      "uₙ = (λ₁ + nλ₂)·3ⁿ",
+      "uₙ = λ₁·3ⁿ + λ₂·9ⁿ",
+      "uₙ = λ₁·3ⁿ + λ₂·(−3)ⁿ",
+      "uₙ = (λ₁ + nλ₂)·9ⁿ"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "uₙ = (λ₁ + nλ₂)·3ⁿ",
+     "explication": "x² − 6x + 9 = (x − 3)² : racine double, d’où le facteur n.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Fibonacci (uₙ₊₂ = uₙ₊₁ + uₙ, u₀ = 0, u₁ = 1) : racines et formule ?",
+     "options": [
+      "Racines φ et ψ ; uₙ = (φⁿ − ψⁿ)/√5",
+      "Racines 2 et −1 ; uₙ = (2ⁿ − (−1)ⁿ)/3",
+      "Racines φ et 1/φ ; uₙ = (φⁿ + φ⁻ⁿ)/√5",
+      "Racines 1 et 1 ; uₙ = n"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Racines φ et ψ ; uₙ = (φⁿ − ψⁿ)/√5",
+     "explication": "Résolvante x² − x − 1 = 0 ; ψ = 1 − φ.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "uₙ₊₁ = √(2uₙ + 3) : condition suffisante sur u₀ pour que le SD converge ?",
+     "options": [
+      "u₀ ≥ −3/2 ; la limite est alors 3",
+      "u₀ > 3 uniquement ; la limite est 3",
+      "u₀ ≥ 0 uniquement ; la limite est −1",
+      "Aucune condition ne suffit : le SD diverge"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "u₀ ≥ −3/2 ; la limite est alors 3",
+     "explication": "Point fixe unique 3 (−1 exclu), f croissante : la suite converge vers 3 pour tout u₀ du domaine.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "f(x) = x² − 7x + 12 : orbite 2-périodique et stabilité ?",
+     "options": [
+      "{3 − √3, 3 + √3}, instable car |f′(x₁)f′(x₂)| = 11 > 1",
+      "{3 − √3, 3 + √3}, stable car |f′(x₁)f′(x₂)| = 11",
+      "{1, 6}, instable car |f′(x₁)f′(x₂)| = 11 > 1",
+      "{3 − √3, 3 + √3}, stable car f′(x₁)f′(x₂) = −11 < 1"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "{3 − √3, 3 + √3}, instable car |f′(x₁)f′(x₂)| = 11 > 1",
+     "explication": "Orbite : x² − 6x + 6 = 0. Le produit vaut −11, de valeur absolue 11 > 1.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "uₙ₊₁ = (uₙ − 1)/(uₙ + 3) : limite ?",
+     "options": [
+      "−1",
+      "1",
+      "−3",
+      "0"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "−1",
+     "explication": "x(x + 3) = x − 1 donne (x + 1)² = 0 : un seul point fixe, −1.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Une orbite périodique {x₁, …, x_p} de f est stable si…",
+     "options": [
+      "|f′(x₁)·f′(x₂)·…·f′(x_p)| < 1",
+      "|f′(x₁)| + … + |f′(x_p)| < 1",
+      "f′(x₁)·…·f′(x_p) > 1",
+      "|f′(x₁)·…·f′(x_p)| = 0 uniquement"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "|f′(x₁)·f′(x₂)·…·f′(x_p)| < 1",
+     "explication": "On regarde le produit des dérivées le long de l’orbite.",
+     "image": null,
+     "contexte": null
+    }
+   ]
+  },
+  {
+   "id": "sd2",
+   "groupe": "sd",
+   "nom": "SD · Annale 2021",
+   "emoji": "🌀",
+   "sujet": null,
+   "questions": [
+    {
+     "question": "Comment caractériser simplement la chaoticité d’un système dynamique ?",
+     "options": [
+      "Par l’hypersensibilité aux conditions initiales",
+      "Par l’existence d’un point fixe attractif",
+      "Par la périodicité de toutes ses orbites",
+      "Par la divergence vers l’infini de toute suite"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Par l’hypersensibilité aux conditions initiales",
+     "explication": "Un coefficient de Lyapounov positif la traduit.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "uₙ₊₆ = 3uₙ₊₅ − 7uₙ₊₃ + 4uₙ₊₁ + uₙ + 1 : ce SD converge-t-il ?",
+     "options": [
+      "Non : ℓ = 3ℓ − 7ℓ + 4ℓ + ℓ + 1 donne 0 = 1",
+      "Oui : ℓ = 3ℓ − 7ℓ + 4ℓ + ℓ + 1 donne ℓ = −1",
+      "Oui : la limite ℓ vaut 0 car 3 − 7 + 4 = 0",
+      "Oui : la limite ℓ vaut 1 car les coefficients s’annulent"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Non : ℓ = 3ℓ − 7ℓ + 4ℓ + ℓ + 1 donne 0 = 1",
+     "explication": "Contradiction : la limite n’existe pas, la question de sa valeur est sans objet.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "h(x) = tan x : le SD uₙ₊₁ = h(uₙ) admet-il une orbite 5-périodique stable ?",
+     "options": [
+      "Non : h′ = 1 + tan²x ≥ 1, jamais de produit < 1",
+      "Oui : tan est périodique, donc une orbite existe",
+      "Oui : |tan x| < 1 près de 0, donc stable",
+      "Non : tan n’est pas définie partout sur ℝ"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Non : h′ = 1 + tan²x ≥ 1, jamais de produit < 1",
+     "explication": "Il n’existe aucune orbite périodique stable, quelle que soit sa longueur.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Pₙ₊₃ = 2Pₙ₊₂ + 7Pₙ₊₁ + 4Pₙ : forme générale ?",
+     "options": [
+      "Pₙ = (λ₁ + nλ₂)(−1)ⁿ + λ₃·4ⁿ",
+      "Pₙ = λ₁(−1)ⁿ + λ₂·4ⁿ + λ₃·1ⁿ",
+      "Pₙ = (λ₁ + nλ₂)·4ⁿ + λ₃(−1)ⁿ",
+      "Pₙ = λ₁·2ⁿ + λ₂·7ⁿ + λ₃·4ⁿ"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Pₙ = (λ₁ + nλ₂)(−1)ⁿ + λ₃·4ⁿ",
+     "explication": "x³ − 2x² − 7x − 4 = (x + 1)²(x − 4).",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Avec (P₀, P₁, P₂) = (1, −1, 1) : existe-t-il n tel que Pₙ soit divisible par 17 ?",
+     "options": [
+      "Non : Pₙ = (−1)ⁿ ne vaut que 1 ou −1",
+      "Oui : pour tout n multiple de 17",
+      "Oui : pour un n entre 6237 et 7428, car 4ⁿ domine",
+      "Non : Pₙ est toujours nul pour ces conditions"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Non : Pₙ = (−1)ⁿ ne vaut que 1 ou −1",
+     "explication": "Les constantes valent λ₁ = 1 et λ₂ = λ₃ = 0.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "g(x) = √x, x₀ > 0 : coefficient de Lyapounov de l’orbite ?",
+     "options": [
+      "λ = −ln 2 < 0 : aucune orbite chaotique",
+      "λ = +ln 2 > 0 : orbites chaotiques",
+      "λ = 0 : on ne peut pas conclure",
+      "λ = −ln 2, mais le SD est chaotique"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "λ = −ln 2 < 0 : aucune orbite chaotique",
+     "explication": "xₙ = x₀^(1/2ⁿ) ; la moyenne des ln|g′| tend vers −ln 2, indépendamment de x₀.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Deux orbites distinctes d’un même SD uₙ₊₁ = f(uₙ) peuvent-elles avoir un unique point commun ?",
+     "options": [
+      "Oui, si ce point est fixe et les orbites s’y terminent",
+      "Oui, pour tout point commun aux deux orbites",
+      "Non, deux orbites distinctes sont toujours disjointes",
+      "Oui, dès que f est strictement croissante"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Oui, si ce point est fixe et les orbites s’y terminent",
+     "explication": "Si le point commun α n’est pas fixe, f(α) serait un second point commun.",
+     "image": null,
+     "contexte": null
+    }
+   ]
+  },
+  {
+   "id": "sd3",
+   "groupe": "sd",
+   "nom": "SD · Annale 2022",
+   "emoji": "🌀",
+   "sujet": null,
+   "questions": [
+    {
+     "question": "wₙ₊₇ = 4wₙ₊₆ − 2wₙ₊₄ − 2wₙ₊₃ + 3wₙ₊₂ − 2wₙ − π : ce SD converge-t-il ?",
+     "options": [
+      "Non : une limite ℓ donnerait 0 = −π",
+      "Oui : la limite vaut π d’après l’équation en ℓ",
+      "Oui : la limite vaut 0 d’après l’équation en ℓ",
+      "Oui : la limite vaut −π d’après l’équation en ℓ"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Non : une limite ℓ donnerait 0 = −π",
+     "explication": "4 − 2 − 2 + 3 − 2 = 1 : ℓ = ℓ − π est impossible.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "s(n+2) − 7s(n+1) + 12s(n) = e(n+2) − 5e(n+1) : fonction de transfert ?",
+     "options": [
+      "H(z) = z(z − 5) / ((z − 3)(z − 4))",
+      "H(z) = (z − 5) / ((z − 3)(z − 4))",
+      "H(z) = z(z − 5) / (z² + 7z + 12)",
+      "H(z) = z(z − 3)(z − 4) / (z − 5)"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "H(z) = z(z − 5) / ((z − 3)(z − 4))",
+     "explication": "Transformée en Z : S(z)(z² − 7z + 12) = E(z)(z² − 5z).",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Réponse impulsionnelle de ce filtre causal ?",
+     "options": [
+      "h(n) = 2·3ⁿ − 4ⁿ",
+      "h(n) = 3ⁿ − 2·4ⁿ",
+      "h(n) = 2·3ⁿ + 4ⁿ",
+      "h(n) = 3ⁿ + 4ⁿ"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "h(n) = 2·3ⁿ − 4ⁿ",
+     "explication": "H(z)/z = 2/(z − 3) − 1/(z − 4). On vérifie h(0) = 1 et h(1) = 2.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Récurrence de la réponse impulsionnelle à partir du rang 2, et deux premiers termes ?",
+     "options": [
+      "h(n) = 7h(n − 1) − 12h(n − 2), avec h(0) = 1 et h(1) = 2",
+      "h(n) = 7h(n − 1) − 12h(n − 2), avec h(0) = 0 et h(1) = 1",
+      "h(n) = 12h(n − 1) − 7h(n − 2), avec h(0) = 1 et h(1) = 2",
+      "h(n) = 7h(n − 1) + 12h(n − 2), avec h(0) = 1 et h(1) = 2"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "h(n) = 7h(n − 1) − 12h(n − 2), avec h(0) = 1 et h(1) = 2",
+     "explication": "h(1) = 7h(0) − 5 = 2 (le δ(n+2) donne h(0) = 1).",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "g(x) = ln(exp((x² − 1)/(x − 1))) − 1 : que vaut g(x) et que dire de uₙ₊₁ = g(uₙ) ?",
+     "options": [
+      "g(x) = x pour x ≠ 1 : suite constante égale à u₀",
+      "g(x) = x + 1 : la suite diverge vers +∞",
+      "g(x) = x − 1 : la suite tend vers −∞",
+      "g(x) = x² − 2 : la suite est chaotique"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "g(x) = x pour x ≠ 1 : suite constante égale à u₀",
+     "explication": "ln(exp y) = y et (x² − 1)/(x − 1) = x + 1, donc g(x) = x. En x = 1, g n’est pas définie.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "f(x) = ln(x + 1), u₀ > 0 : le SD converge-t-il ? vers quoi ?",
+     "options": [
+      "Oui, vers 0",
+      "Non, il diverge vers +∞",
+      "Oui, vers 1",
+      "Oui, vers e − 1"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Oui, vers 0",
+     "explication": "ln(1 + x) ≤ x : la suite est décroissante et minorée par 0.",
+     "image": "ln",
+     "contexte": null
+    },
+    {
+     "question": "xₙ₊₃ = 3xₙ₊₂ − 3xₙ₊₁ + xₙ, x₁ = 2x₀, x₂ = 5x₀ : forme de xₙ ?",
+     "options": [
+      "xₙ = x₀(n² + 1)",
+      "xₙ = x₀(n + 1)",
+      "xₙ = x₀·2ⁿ",
+      "xₙ = x₀(n² − 1)"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "xₙ = x₀(n² + 1)",
+     "explication": "Résolvante (x − 1)³ : xₙ = a + bn + cn², avec a = x₀, b = 0, c = x₀.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Avec x₀ = 1, existe-t-il n entre 125 et 136 tel que xₙ soit impair et ≡ 1 [7] ?",
+     "options": [
+      "Oui, n = 126",
+      "Oui, n = 133",
+      "Oui, n = 130",
+      "Non, aucun n"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Oui, n = 126",
+     "explication": "n² + 1 impair donne n pair ; n² ≡ 0 [7] donne 7 | n ; donc 14 | n, et 126 = 14 × 9.",
+     "image": null,
+     "contexte": null
+    }
+   ]
+  },
+  {
+   "id": "sd4",
+   "groupe": "sd",
+   "nom": "SD · Annale 2023",
+   "emoji": "🌀",
+   "sujet": null,
+   "questions": [
+    {
+     "question": "f(x) = √(4x + 5) : condition suffisante sur u₀ pour que uₙ₊₁ = f(uₙ) converge, et limite ?",
+     "options": [
+      "u₀ ≥ −5/4 ; la limite est 5",
+      "u₀ ≥ 0 uniquement ; la limite est −1",
+      "u₀ ≥ 5 uniquement ; la limite est 5",
+      "Aucune condition : le SD diverge"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "u₀ ≥ −5/4 ; la limite est 5",
+     "explication": "Point fixe unique 5 (−1 exclu). f est croissante et sa courbe coupe la bissectrice en 5 seulement.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "s(n+2) − 5s(n+1) + 6s(n) = e(n+2) − 3e(n+1) : fonction de transfert simplifiée ?",
+     "options": [
+      "H(z) = z/(z − 2)",
+      "H(z) = z(z − 3)/(z − 2)",
+      "H(z) = z/(z − 3)",
+      "H(z) = 1/(z − 2)"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "H(z) = z/(z − 2)",
+     "explication": "z(z − 3)/((z − 2)(z − 3)) : le pôle 3 se simplifie avec le zéro 3.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Réponse impulsionnelle de ce filtre causal ?",
+     "options": [
+      "h(n) = 2ⁿ pour n ≥ 0, et 0 sinon",
+      "h(n) = 3ⁿ pour n ≥ 0, et 0 sinon",
+      "h(n) = 2ⁿ pour tout n ∈ ℤ",
+      "h(n) = 2ⁿ − 3ⁿ pour n ≥ 0, et 0 sinon"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "h(n) = 2ⁿ pour n ≥ 0, et 0 sinon",
+     "explication": "z/(z − 2) = Σ 2ⁱ z⁻ⁱ (valable pour |z| > 2, filtre causal).",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Que conclut-on en comparant la réponse impulsionnelle obtenue par Z inverse et par la récurrence h(n) = 5h(n − 1) − 6h(n − 2) ?",
+     "options": [
+      "Les deux donnent h(n) = 2ⁿ : c’est un SD linéaire homogène",
+      "Les deux résultats diffèrent, donc l’un est faux",
+      "Les deux résultats montrent que h est périodique",
+      "Seule la récurrence est valable dès le rang 5"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Les deux donnent h(n) = 2ⁿ : c’est un SD linéaire homogène",
+     "explication": "Conditions initiales h(0) = 1 et h(1) = 2.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "f(x) = x² − 7x + 7 : orbite 2-périodique ?",
+     "options": [
+      "{3 − 2√2, 3 + 2√2}",
+      "{3 − √2, 3 + √2}",
+      "{1, 6}",
+      "{2 − 2√2, 4 + 2√2}"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "{3 − 2√2, 3 + 2√2}",
+     "explication": "fof(x) − x = (x² − 8x + 7)(x² − 6x + 1) ; les points fixes annulent le premier facteur.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Cette orbite est-elle stable ?",
+     "options": [
+      "Non : |f′(x₁)f′(x₂)| = 31 > 1",
+      "Oui : |f′(x₁)f′(x₂)| = 1/31",
+      "Oui : f′(x₁)f′(x₂) = −31 < 1",
+      "Non : |f′(x₁)f′(x₂)| = 7"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Non : |f′(x₁)f′(x₂)| = 31 > 1",
+     "explication": "(4√2 − 1)(−4√2 − 1) = −31.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Quelles conditions initiales u₀ ∉ {x₁, x₂} atteignent cette orbite en un seul pas ?",
+     "options": [
+      "u₀ = 4 − 2√2 ou u₀ = 4 + 2√2",
+      "u₀ = 3 ± 2√2 uniquement",
+      "u₀ = 4 ± √2",
+      "Aucune : seules x₁ et x₂ y conduisent"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "u₀ = 4 − 2√2 ou u₀ = 4 + 2√2",
+     "explication": "On résout f(u₀) = x₁ ou x₂ ; on retrouve aussi x₁ et x₂.",
+     "image": null,
+     "contexte": null
+    }
+   ]
+  },
+  {
+   "id": "sd5",
+   "groupe": "sd",
+   "nom": "SD · Annale 2024",
+   "emoji": "🌀",
+   "sujet": null,
+   "questions": [
+    {
+     "question": "uₙ₊₂ = 4uₙ₊₁ − 6uₙ : racines de la résolvante ?",
+     "options": [
+      "2 + i√2 et 2 − i√2",
+      "2 + √2 et 2 − √2",
+      "−2 ± i√2",
+      "4 ± i√6"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "2 + i√2 et 2 − i√2",
+     "explication": "Δ = 16 − 24 = −8 = (2i√2)².",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Pourquoi uₙ est-il réel pour tout n (u₀, u₁ réels) ?",
+     "options": [
+      "λ₁ et λ₂ sont complexes conjuguées",
+      "Les racines de la résolvante sont réelles",
+      "λ₁ et λ₂ sont tous deux réels",
+      "uₙ est une somme de carrés de réels"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "λ₁ et λ₂ sont complexes conjuguées",
+     "explication": "Si λ₁, λ₂ étaient réels, u₁ = 2u₀ + i√2(λ₁ − λ₂) ne serait pas réel.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "s(n+2) − 5s(n+1) + 6s(n) = 2e(n+2) − 9e(n+1) : réponse impulsionnelle ?",
+     "options": [
+      "h(n) = 5·2ⁿ − 3·3ⁿ",
+      "h(n) = 3·2ⁿ − 5·3ⁿ",
+      "h(n) = 5·2ⁿ + 3·3ⁿ",
+      "h(n) = 2ⁿ + 3ⁿ"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "h(n) = 5·2ⁿ − 3·3ⁿ",
+     "explication": "H(z)/z = 5/(z − 2) − 3/(z − 3) ; h(0) = 2 et h(1) = 1.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Deux premiers termes de la réponse impulsionnelle de ce filtre ?",
+     "options": [
+      "h(0) = 2 et h(1) = 1",
+      "h(0) = 1 et h(1) = 2",
+      "h(0) = 2 et h(1) = −9",
+      "h(0) = 0 et h(1) = 2"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "h(0) = 2 et h(1) = 1",
+     "explication": "h(0) = 2 ; h(1) = 5h(0) − 9 = 1.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "q(x) = (1/3)(4x + 1)/(x + 2) : points fixes ?",
+     "options": [
+      "x = 1/3 et x = −1",
+      "x = 1/3 et x = 1",
+      "x = −2 et x = 1/3",
+      "x = 3 et x = −1/3"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "x = 1/3 et x = −1",
+     "explication": "3x² + 2x − 1 = 0, donc x = 1/3 ou x = −1.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Convergence de uₙ₊₁ = q(uₙ) selon u₀ (hors valeurs interdites) ?",
+     "options": [
+      "Converge vers 1/3 pour tout u₀ ≠ −1",
+      "Converge vers −1 pour tout u₀ admissible",
+      "Converge vers 1/3 seulement si u₀ > 0",
+      "Diverge pour tout u₀ différent de 1/3"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Converge vers 1/3 pour tout u₀ ≠ −1",
+     "explication": "q′(1/3) = 3/7 < 1 (attractif) ; q′(−1) = 7/3 > 1 (répulsif).",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "f(x) = x² − 9x + 17 : orbite 2-périodique ?",
+     "options": [
+      "{4 − √7, 4 + √7}",
+      "{1, 8}",
+      "{4 − √3, 4 + √3}",
+      "{9 − √7, 9 + √7}"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "{4 − √7, 4 + √7}",
+     "explication": "x² − 8x + 9 = 0 : somme 8 et produit 9.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Cette orbite est-elle stable ?",
+     "options": [
+      "Non : |f′(x₁)f′(x₂)| = 27, supérieur à 1",
+      "Oui : f′(x₁)f′(x₂) = −27 est négatif",
+      "Oui : |f′(x₁)f′(x₂)| = 27 est supérieur à 1",
+      "Non : f′(x₁)f′(x₂) = 8, supérieur à 1"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Non : |f′(x₁)f′(x₂)| = 27, supérieur à 1",
+     "explication": "Pour la stabilité, c’est la valeur absolue du produit qui doit être < 1.",
+     "image": null,
+     "contexte": null
+    }
+   ]
+  },
+  {
+   "id": "sd6",
+   "groupe": "sd",
+   "nom": "SD · Partiel 2025 (suite en sous-sol)",
+   "emoji": "🌀",
+   "sujet": "Bactéries DO² et antibiotique XX mélangés ; T = température du labo en °C\nBactéries (mesure un jour sur deux) : (DO²)ₙ₊₁ = (DO²)ₙ² − XX·(DO²)ₙ + T\nAntibiotique pur (solution vieille de plusieurs années) : 15uₙ₊₂ = 8uₙ₊₁ − uₙ + 80\nXX ne varie plus une fois mélangé aux bactéries\nT = 17 °C",
+   "questions": [
+    {
+     "question": "Quelle est la quantité d’antibiotique XX au moment du mélange ?",
+     "options": [
+      "10 (limite de uₙ : 15ℓ = 8ℓ − ℓ + 80)",
+      "8",
+      "80",
+      "5"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "10 (limite de uₙ : 15ℓ = 8ℓ − ℓ + 80)",
+     "explication": "La solution est ancienne donc n est grand ; uₙ = λ₁(1/3)ⁿ + λ₂(1/5)ⁿ + 10 tend vers 10.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Racines de la résolvante 15x² − 8x + 1 = 0 ?",
+     "options": [
+      "1/3 et 1/5",
+      "3 et 5",
+      "1/3 et −1/5",
+      "8/15 et 1/15"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "1/3 et 1/5",
+     "explication": "Δ = 64 − 60 = 4 ; x = (8 ± 2)/30.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Pourquoi le professeur peut-il toujours trouver la même quantité de bactéries ?",
+     "options": [
+      "Soit (DO²)ₙ est constante, soit il existe une orbite 2-périodique",
+      "La suite est strictement décroissante sur les jours pairs",
+      "Le SD converge forcément vers T = 17 °C",
+      "La température du labo varie chaque jour de mesure"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Soit (DO²)ₙ est constante, soit il existe une orbite 2-périodique",
+     "explication": "Il n’observe qu’un jour sur deux : constance sur les n pairs possible sans constance globale.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Avec XX = 10 et T = 17 : points fixes de f(x) = x² − 10x + 17 ?",
+     "options": [
+      "(11 ± √53)/2",
+      "(10 ± √53)/2",
+      "(11 ± √17)/2",
+      "1 et 8"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "(11 ± √53)/2",
+     "explication": "x² − 11x + 17 = 0, Δ = 121 − 68 = 53.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Orbite 2-périodique de f(x) = x² − 10x + 17 ?",
+     "options": [
+      "{1, 8}",
+      "{2, 9}",
+      "{(11 ± √53)/2}",
+      "{−1, 8}"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "{1, 8}",
+     "explication": "fof(x) − x = (x² − 11x + 17)(x² − 9x + 8) ; f(1) = 8 et f(8) = 1.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Si les mesures des jours impairs diffèrent de celles des jours pairs, que peut valoir (DO²)ₙ ?",
+     "options": [
+      "Seulement l’orbite 2-périodique : 1 et 8 en alternance",
+      "Seulement l’un des deux points fixes (11 ± √53)/2",
+      "N’importe laquelle des 8 valeurs possibles au départ",
+      "Aucune valeur n’est possible dans cette situation"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Seulement l’orbite 2-périodique : 1 et 8 en alternance",
+     "explication": "Constante exclue : il ne reste que l’orbite {1, 8}.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Une goutte de bactéries en plus (variation d’un millième) : incidence sur l’expérience ?",
+     "options": [
+      "Orbite instable, |f′(1)f′(8)| = 48 > 1 : résultat différent",
+      "Orbite stable, |f′(1)f′(8)| = 48 : même résultat",
+      "Aucune incidence, car f′(1) = −8 est inférieur à 1",
+      "L’orbite devient constante après la goutte ajoutée"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Orbite instable, |f′(1)f′(8)| = 48 > 1 : résultat différent",
+     "explication": "f′(x) = 2x − 10 : f′(1) = −8 et f′(8) = 6.",
+     "image": null,
+     "contexte": null
+    }
+   ]
+  },
+  {
+   "id": "sd7",
+   "groupe": "sd",
+   "nom": "SD · DM 2023",
+   "emoji": "🌀",
+   "sujet": null,
+   "questions": [
+    {
+     "question": "h(x) = 2(5x − 7)/(x + 1) : relation entre les valeurs interdites vₙ (v₀ = −1) ?",
+     "options": [
+      "vₙ = (vₙ₋₁ + 14)/(10 − vₙ₋₁)",
+      "vₙ = 2(5vₙ₋₁ − 7)/(vₙ₋₁ + 1)",
+      "vₙ = (vₙ₋₁ − 14)/(10 + vₙ₋₁)",
+      "vₙ = vₙ₋₁ + 14"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "vₙ = (vₙ₋₁ + 14)/(10 − vₙ₋₁)",
+     "explication": "vₙ est l’antécédent de vₙ₋₁ par h : on résout h(x) = vₙ₋₁.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Limites possibles du SD uₙ₊₁ = h(uₙ), h(x) = 2(5x − 7)/(x + 1) ?",
+     "options": [
+      "2 ou 7",
+      "1 ou 14",
+      "−1 ou 7",
+      "2 ou 5"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "2 ou 7",
+     "explication": "x² − 9x + 14 = 0, soit (x − 2)(x − 7) = 0.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Pour quelles valeurs de u₀ ce SD converge-t-il vers 7 ?",
+     "options": [
+      "Pour tout u₀ ≠ 2",
+      "Pour u₀ = 7 seulement",
+      "Pour u₀ > 7 seulement",
+      "Pour aucune valeur"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Pour tout u₀ ≠ 2",
+     "explication": "(uₙ − 7)/(uₙ − 2) est géométrique de raison 3/8 ; si u₀ = 2, le SD est stationnaire.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "f(x) = x² − 6x + 11 : orbite 2-périodique ?",
+     "options": [
+      "{2, 3}",
+      "{1, 5}",
+      "{3 ± √2}",
+      "{2, 4}"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "{2, 3}",
+     "explication": "x² − 5x + 6 = 0 ; f(2) = 3 et f(3) = 2.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Cette orbite {2, 3} est-elle stable ?",
+     "options": [
+      "Oui : f′(2)f′(3) = 0, de valeur absolue < 1",
+      "Non : f′(2)f′(3) = 6, de valeur absolue > 1",
+      "Non : un produit nul est un cas instable",
+      "Oui : f′(2)f′(3) = 12, de valeur absolue > 1"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Oui : f′(2)f′(3) = 0, de valeur absolue < 1",
+     "explication": "f′(x) = 2x − 6 et f′(3) = 0 (orbite super-attractive).",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "f(x) = 3exp(x − 3) + x : ce SD admet-il une orbite 7-périodique localement asymptotiquement stable ?",
+     "options": [
+      "Non : f′ > 1 partout, donc le produit des 7 dérivées > 1",
+      "Oui : f est strictement croissante sur tout ℝ",
+      "Oui : f′(3) = 4 donne un produit de module < 1",
+      "Non : 7 est un nombre premier, donc impossible"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Non : f′ > 1 partout, donc le produit des 7 dérivées > 1",
+     "explication": "Aucune orbite périodique ne peut être stable si f′ > 1 partout.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "s(n+2) − 5s(n+1) + 4s(n) = 2e(n+2) − 9e(n+1) : réponse impulsionnelle ?",
+     "options": [
+      "h(n) = 7/3 − (1/3)·4ⁿ",
+      "h(n) = 7/3 + (1/3)·4ⁿ",
+      "h(n) = 2 − 4ⁿ",
+      "h(n) = (1/3)·4ⁿ − 7/3"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "h(n) = 7/3 − (1/3)·4ⁿ",
+     "explication": "H(z)/z = 7/(3(z − 1)) − 1/(3(z − 4)) ; h(0) = 2 et h(1) = 1.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "uₙ₊₄ = [3u²ₙ₊₂ + 7 ln(uₙ₊₃/uₙ₊₁)]/(uₙ₊₃ + 2uₙ₊₁) + exp(uₙ − uₙ₊₂) − 2 : ce SD converge-t-il ?",
+     "options": [
+      "Non : si ℓ existe, ℓ = ℓ − 1, impossible",
+      "Oui : la limite vaut 0 d’après l’équation en ℓ",
+      "Oui : la limite vaut 1 d’après l’équation en ℓ",
+      "Oui : la limite vaut 2 d’après l’équation en ℓ"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Non : si ℓ existe, ℓ = ℓ − 1, impossible",
+     "explication": "ln(ℓ/ℓ) = 0, 3ℓ²/(3ℓ) = ℓ et exp(0) − 2 = −1, donc ℓ = ℓ − 1.",
+     "image": null,
+     "contexte": null
+    }
+   ]
+  },
+  {
+   "id": "sd8",
+   "groupe": "sd",
+   "nom": "SD · DM 2024",
+   "emoji": "🌀",
+   "sujet": null,
+   "questions": [
+    {
+     "question": "uₙ₊₂ = 5uₙ₊₁ − 4uₙ : expression de uₙ ?",
+     "options": [
+      "uₙ = (1/3)[4u₀ − u₁ + (u₁ − u₀)·4ⁿ]",
+      "uₙ = (1/3)[u₁ − 4u₀ + (u₀ − u₁)·4ⁿ]",
+      "uₙ = u₀ + (u₁ − u₀)·4ⁿ",
+      "uₙ = (1/3)[4u₀ − u₁ + (u₁ − u₀)·5ⁿ]"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "uₙ = (1/3)[4u₀ − u₁ + (u₁ − u₀)·4ⁿ]",
+     "explication": "Racines 1 et 4 ; on retrouve u₀ et u₁ en n = 0 et n = 1.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "uₙ₊₅ + 5uₙ₊₄ − 4uₙ₊₃ + 2uₙ₊₂ − 5uₙ₊₁ + uₙ − 4 = 0 : ce SD converge-t-il ?",
+     "options": [
+      "Non : une limite ℓ donnerait 0 = 4",
+      "Oui : la limite vaut 4 d’après l’équation en ℓ",
+      "Oui : la limite vaut 0 d’après l’équation en ℓ",
+      "Oui : la limite vaut 1 d’après l’équation en ℓ"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Non : une limite ℓ donnerait 0 = 4",
+     "explication": "1 + 5 − 4 + 2 − 5 + 1 = 0 : les ℓ s’annulent et il reste −4 = 0.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "f(x) = ln(x + 1), u₀ > 0 : limite et justification ?",
+     "options": [
+      "0 : unique point fixe, courbe sous la bissectrice",
+      "1 : car ln(1) = 0 et f(1) = ln 2",
+      "+∞ : car ln tend vers +∞ en +∞",
+      "e − 1 : car ln(e) = 1"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "0 : unique point fixe, courbe sous la bissectrice",
+     "explication": "g(x) = ln(1 + x) − x s’annule seulement en 0 (g′ = −x/(1 + x)).",
+     "image": "ln",
+     "contexte": null
+    },
+    {
+     "question": "Racines de la résolvante de uₙ₊₄ = 4uₙ₊₃ − 3uₙ₊₂ − 4uₙ₊₁ + 4uₙ ?",
+     "options": [
+      "1, −1 et 2",
+      "1, 2 et 4",
+      "−1, −2 et 1",
+      "2 et −2"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "1, −1 et 2",
+     "explication": "x⁴ − 4x³ + 3x² + 4x − 4 = (x − 1)(x − 2)²(x + 1).",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Forme générale de uₙ pour ce SD ?",
+     "options": [
+      "uₙ = λ₁ + (λ₂ + nλ₃)·2ⁿ + λ₄(−1)ⁿ",
+      "uₙ = λ₁ + λ₂·2ⁿ + λ₃·4ⁿ + λ₄(−1)ⁿ",
+      "uₙ = (λ₁ + nλ₂)·2ⁿ + (λ₃ + nλ₄)(−1)ⁿ",
+      "uₙ = λ₁ + λ₂·2ⁿ + λ₃·3ⁿ + λ₄·4ⁿ"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "uₙ = λ₁ + (λ₂ + nλ₃)·2ⁿ + λ₄(−1)ⁿ",
+     "explication": "La racine double 2 donne le facteur n.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Avec 3u₀ = u₁ = 3u₂ = u₃, quelle est la nature du SD ?",
+     "options": [
+      "2-périodique, d’orbite {u₀, 3u₀}",
+      "Constante, égale à u₀ à tout rang",
+      "Divergente vers +∞ si u₀ > 0",
+      "2-périodique, d’orbite {u₀, 2u₀}"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "2-périodique, d’orbite {u₀, 3u₀}",
+     "explication": "λ₂ = λ₃ = 0 : n pair donne u₀, n impair donne 3u₀.",
+     "image": null,
+     "contexte": null
+    }
+   ]
+  },
+  {
+   "id": "ihm1",
+   "groupe": "ihm",
+   "nom": "IHM · Ingénierie cognitive",
+   "emoji": "🧠",
+   "sujet": null,
+   "questions": [
+    {
+     "question": "Pourquoi intensifier l’entraînement ne suffit-il pas face aux événements critiques ?",
+     "options": [
+      "Ils sont rares et complexes, on s’y prépare mal",
+      "Les pilotes expérimentés n’ont plus besoin d’entraînement",
+      "L’entraînement coûte trop cher en carburant",
+      "Les événements critiques sont trop fréquents pour être répétés"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Ils sont rares et complexes, on s’y prépare mal",
+     "explication": "D’où le besoin d’une aide extérieure : l’ingénierie cognitive.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Règle 1 : Artefact + Usage = ?",
+     "options": [
+      "Outil, c’est-à-dire ce que l’on vend",
+      "Besoin, c’est-à-dire ce que veut l’utilisateur",
+      "Fonction, c’est-à-dire ce que doit faire le système",
+      "Spécification, c’est-à-dire le document de référence"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Outil, c’est-à-dire ce que l’on vend",
+     "explication": "L’artefact est ce que l’on construit, l’outil ce que l’on vend.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Règle 2 sur la variabilité : laquelle est vraie ?",
+     "options": [
+      "Il n’y a pas d’homme moyen",
+      "L’homme moyen sert de référence",
+      "La variabilité n’est que technologique",
+      "L’entraînement supprime la variabilité"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Il n’y a pas d’homme moyen",
+     "explication": "Variabilité humaine (inter et intra-individuelle) et technologique.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Règle 4 : « l’économie gouverne nos choix » signifie que…",
+     "options": [
+      "Il ne fait pas ce qui n’en vaut pas la peine",
+      "Il recherche d’abord la solution optimale",
+      "Il applique les procédures pour économiser du budget",
+      "Il choisit selon le coût financier pour l’entreprise"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Il ne fait pas ce qui n’en vaut pas la peine",
+     "explication": "Sinon : déviance ou créativité.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "En ergonomie, une catachrèse est…",
+     "options": [
+      "Un détournement d’usage d’un objet",
+      "Une erreur de conception repérée tard",
+      "Une norme d’interface liée aux limites humaines",
+      "Un biais de décision lié à l’habitude"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Un détournement d’usage d’un objet",
+     "explication": "Il faut s’attendre à ce que l’utilisateur soit créatif.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Selon Sperandio (1977), l’opérateur cherche…",
+     "options": [
+      "Une zone de confort entre ennui et perte de contrôle",
+      "Une charge maximale pour rester performant",
+      "Une charge nulle grâce à la délégation totale",
+      "Une stratégie unique fixée par l’entraînement"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Une zone de confort entre ennui et perte de contrôle",
+     "explication": "La sensation de charge résulte de l’adéquation ressources / exigences.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Laquelle n’est PAS l’une des 4 stratégies de gestion des ressources cognitives ?",
+     "options": [
+      "Motivation",
+      "Routinisation",
+      "Schématisation",
+      "Anticipation"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Motivation",
+     "explication": "Les 4 : routinisation, délégation, schématisation, anticipation. La motivation est un levier sur les ressources.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Niveaux de Rasmussen, des situations routinières aux situations nouvelles :",
+     "options": [
+      "Skills, Rules, Knowledge",
+      "Knowledge, Rules, Skills",
+      "Rules, Skills, Knowledge",
+      "Skills, Knowledge, Rules"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Skills, Rules, Knowledge",
+     "explication": "Le coût cognitif augmente avec la nouveauté.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Pourquoi la délégation est-elle « fragile » ?",
+     "options": [
+      "Elle est abandonnée en premier et exige la confiance",
+      "Elle supprime tout besoin de communication",
+      "Elle est stable car elle ne coûte rien",
+      "Elle n’est possible qu’entre humains, pas avec un système"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Elle est abandonnée en premier et exige la confiance",
+     "explication": "Elle a un coût : communication, travail d’articulation, référence partagée.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Ordre de la chaîne du langage d’un projet ?",
+     "options": [
+      "Objectif → Besoin → Usage → Fonction → Spécification",
+      "Besoin → Objectif → Fonction → Usage → Spécification",
+      "Usage → Besoin → Objectif → Spécification → Fonction",
+      "Fonction → Usage → Besoin → Objectif → Spécification"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Objectif → Besoin → Usage → Fonction → Spécification",
+     "explication": "But/objectif, besoin, usage, fonction, spécification.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Une fonction se formule…",
+     "options": [
+      "Un verbe à l’infinitif suivi d’un nom, sans dire comment",
+      "Un nom suivi d’une valeur chiffrée avec sa tolérance (« vitesse 250 kt »)",
+      "Une description du matériau et du procédé de fabrication",
+      "Une phrase décrivant le comportement de l’utilisateur"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Un verbe à l’infinitif suivi d’un nom, sans dire comment",
+     "explication": "Elle dit ce que l’élément doit faire, pas comment.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Les spécifications « Facteurs Humains » sont…",
+     "options": [
+      "Transverses : elles s’ajoutent à toutes les autres",
+      "Réservées aux seules interfaces homme-machine",
+      "Une variante des spécifications fonctionnelles",
+      "Limitées aux exigences de sécurité des personnes"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Transverses : elles s’ajoutent à toutes les autres",
+     "explication": "Elles décrivent les limites et capacités humaines mobilisées.",
+     "image": null,
+     "contexte": null
+    }
+   ]
+  },
+  {
+   "id": "ihm2",
+   "groupe": "ihm",
+   "nom": "IHM · Perception et optique",
+   "emoji": "👁",
+   "sujet": null,
+   "questions": [
+    {
+     "question": "Pourquoi le rouge est-il retenu pour les alarmes ?",
+     "options": [
+      "À 650 nm, les deux seuils sont confondus",
+      "Le rouge est la couleur la plus lumineuse",
+      "Les bâtonnets perçoivent surtout le rouge la nuit",
+      "Les dyschromates distinguent mieux le rouge"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "À 650 nm, les deux seuils sont confondus",
+     "explication": "C’est l’intervalle photochromatique qui s’annule pour le rouge.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Où sont les cônes et les bâtonnets sur la rétine ?",
+     "options": [
+      "Cônes concentrés au centre (fovéa), bâtonnets en périphérie, absents au centre",
+      "Bâtonnets concentrés au centre (fovéa), cônes en périphérie, absents au centre",
+      "Cônes et bâtonnets répartis de façon uniforme sur toute la rétine (160°)",
+      "Il n’y a que des cônes, les bâtonnets étant réservés au nerf optique (CGL)"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Cônes concentrés au centre (fovéa), bâtonnets en périphérie, absents au centre",
+     "explication": "D’où une hiérarchisation des informations selon la position spatiale.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "À quoi sert la vision périphérique, et quelle conséquence en cockpit ?",
+     "options": [
+      "Détection et orientation ; signaux clignotants et indicateurs mobiles en périphérie",
+      "Identification fine des détails ; textes et petits symboles en périphérie",
+      "Perception des couleurs saturées ; alarmes rouges uniquement au centre",
+      "Mesure des distances ; indicateurs fixes en périphérie en situation normale"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Détection et orientation ; signaux clignotants et indicateurs mobiles en périphérie",
+     "explication": "Le centre (≈ 20°) sert à discriminer et identifier.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Dans le diagramme CIE 1931 :",
+     "options": [
+      "Le blanc est le barycentre et la saturation décroît de la périphérie vers le centre",
+      "Le blanc est sur le bord et la saturation croît de la périphérie vers le centre",
+      "Les couleurs non spectrales sont sur la courbe, les spectrales sur la ligne des pourpres",
+      "Seules les couleurs spectrales existent, le blanc n’étant pas représenté"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Le blanc est le barycentre et la saturation décroît de la périphérie vers le centre",
+     "explication": "Spectrales sur la courbe, non spectrales sur la ligne des pourpres.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Caractéristiques d’un HUD ?",
+     "options": [
+      "Lame semi-transparente, focalisation à l’infini, symbologie conforme, champ de 15 à 30°",
+      "Écran opaque, focalisation à 50 cm, symbologie non conforme, champ de 160°",
+      "Information liée à la direction de la tête, miroir dichroïque sur la visière",
+      "Écran de planche de bord, focalisation proche, situation tactique"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Lame semi-transparente, focalisation à l’infini, symbologie conforme, champ de 15 à 30°",
+     "explication": "La boîte à l’œil impose aussi un réglage du siège.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Pourquoi le HMD (casque) impose-t-il de reconcevoir la symbologie ?",
+     "options": [
+      "Le stimulus est nouveau : l’information dépend de la direction de la tête",
+      "Le casque est plus lourd, donc il faut réduire la taille des symboles",
+      "L’image est toujours visible dans l’axe du pilote, comme sur un HUD",
+      "La symbologie du HUD est reprise telle quelle sur le casque"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Le stimulus est nouveau : l’information dépend de la direction de la tête",
+     "explication": "Pas seulement des informations avion : symbologie à reconcevoir entièrement.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Contraintes caractéristiques des JVN (intensification de lumière) ?",
+     "options": [
+      "Image faible (≤ 10 cd·m⁻²), champ réduit imposant un balayage, poids déporté vers l’avant",
+      "Image très lumineuse (> 100 cd·m⁻²), champ très large, poids centré sur la tête",
+      "Image infrarouge à 7–14 µm, parallaxe optique obligatoire, capteur déporté",
+      "Image stéréoscopique parfaite, aucun besoin de cockpit compatible, champ de 160°"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Image faible (≤ 10 cd·m⁻²), champ réduit imposant un balayage, poids déporté vers l’avant",
+     "explication": "Le gain pondéré sur toute l’optique cause aussi des points éblouissants.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Quel indice de profondeur est majeur en vol mais perdu en vol stationnaire ?",
+     "options": [
+      "La parallaxe monoculaire",
+      "La disparité binoculaire",
+      "La convergence",
+      "L’interposition"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "La parallaxe monoculaire",
+     "explication": "Les indices binoculaires et oculomoteurs sont inefficaces dans la plupart des capteurs.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Effet du sur-écartement des caméras sur l’estimation des distances ?",
+     "options": [
+      "Moins de sous-estimation, risque de surestimation, habituation en environ 5 h",
+      "Sous-estimation plus forte des distances, adaptation en quelques minutes",
+      "Aucun effet mesurable sur la distance perçue, quel que soit l’observateur",
+      "Perte totale de relief, adaptation impossible même après plusieurs heures"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Moins de sous-estimation, risque de surestimation, habituation en environ 5 h",
+     "explication": "Étude Thales / Imassa / CEV en vol hélicoptère.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Que voit chaque œil avec un système « bi-oculaire » ?",
+     "options": [
+      "La même image sur les deux yeux, sans rivalité ni disparité si bien réglé",
+      "Une image différente sur chaque œil, ce qui génère la stéréo (3D)",
+      "Une seule image sur un seul œil, souvent de la symbologie",
+      "Deux images fusionnées par un miroir dichroïque, avec recouvrement partiel"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "La même image sur les deux yeux, sans rivalité ni disparité si bien réglé",
+     "explication": "Monoculaire : 1 image sur 1 œil ; binoculaire : 1 image différente par œil.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Les 3 formes de la rivalité binoculaire sont…",
+     "options": [
+      "Diplopie, cycle de renversements, extinction cognitive d’un œil",
+      "Luning, recouvrement partiel, perte de résolution du champ",
+      "Accommodation, vergence, fusion stéréoscopique des deux images",
+      "Myopie, dyschromatopsie, rivalité de dominance oculaire"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Diplopie, cycle de renversements, extinction cognitive d’un œil",
+     "explication": "Elle apparaît quand les images des deux yeux diffèrent au-delà d’un seuil.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Collimation idéale pour un HUD/HMD ?",
+     "options": [
+      "À l’infini, soit une vergence de 0 δ",
+      "À 25 cm, distance du punctum proximum",
+      "À 1 m, distance de lecture du tableau de bord",
+      "À 65 mm, valeur moyenne de l’IPD"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "À l’infini, soit une vergence de 0 δ",
+     "explication": "Une symbologie collimatée peut créer une incohérence avec les indices monoculaires.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Peut-on prédire l’œil directeur d’un pilote à partir de sa latéralité ?",
+     "options": [
+      "Non : un droitier a 2,5 fois plus de chances",
+      "Oui : un droitier a toujours l’œil directeur droit",
+      "Oui, mais seulement pour les gauchers",
+      "Non, car l’œil directeur change à chaque vol"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Non : un droitier a 2,5 fois plus de chances",
+     "explication": "≈ 90 % de droitiers ; œil directeur droit chez ≈ 67 %.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Recouvrement partiel de deux images : avantage et désavantages ?",
+     "options": [
+      "Champ plus large, mais rivalité et luning",
+      "Meilleure stéréo, sans inconvénient notable",
+      "Champ plus étroit, mais sans rivalité binoculaire",
+      "Gain de poids, mais perte de résolution centrale"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Champ plus large, mais rivalité et luning",
+     "explication": "Le luning : fragmentation de l’image (surbrillance centrale, croissants sombres).",
+     "image": null,
+     "contexte": null
+    }
+   ]
+  },
+  {
+   "id": "ihm3",
+   "groupe": "ihm",
+   "nom": "IHM · Décision, stress, motivation",
+   "emoji": "🎯",
+   "sujet": null,
+   "questions": [
+    {
+     "question": "Il y a décision lorsque…",
+     "options": [
+      "Il y a un choix entre plusieurs solutions avec une butée temporelle",
+      "Une solution nouvelle est créée sans contrainte de temps",
+      "Une réponse conditionnée est apprise par l’entraînement",
+      "Un algorithme est appliqué, quelle que soit la durée disponible"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Il y a un choix entre plusieurs solutions avec une butée temporelle",
+     "explication": "Pas de décision sans butée temporelle ; ce n’est pas un acte de création.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "L’exécution d’une décision humaine sous contrainte de temps est engagée quand…",
+     "options": [
+      "La représentation est conforme et les effets sont cohérents",
+      "La première solution est jugée acceptable par l’équipe",
+      "Le temps imparti est écoulé, quelle que soit l’évaluation",
+      "L’autorité hiérarchique donne l’ordre d’agir"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "La représentation est conforme et les effets sont cohérents",
+     "explication": "C’est la double évaluation subjective ; sinon, boucle du stress.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Une réponse « empruntée à une autre situation » (transposition « étagère ») est une décision…",
+     "options": [
+      "Analogique",
+      "Réflexe",
+      "Logique",
+      "Par défaut"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Analogique",
+     "explication": "Logique = algorithme ; par défaut = « il faut bien avancer » ; spontanée = première réponse.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Modèle ARTFUL : pas de temps pour envisager une alternative →",
+     "options": [
+      "Hyperactivité ou panique",
+      "Blocage défensif",
+      "Continuation sans changement",
+      "Changement de stratégie"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Hyperactivité ou panique",
+     "explication": "Faible engagement, décisions pauvres en série, bascules brutales.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Le biais de confirmation…",
+     "options": [
+      "Pousse à chercher d’abord ce qui confirme sa décision, et la fatigue l’augmente",
+      "Pousse à chercher d’abord ce qui contredit sa décision, et la fatigue le réduit",
+      "Pousse à suivre l’avis de la majorité du groupe, quelle que soit l’évidence",
+      "Pousse à privilégier la solution la plus familière, même sub-optimale"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Pousse à chercher d’abord ce qui confirme sa décision, et la fatigue l’augmente",
+     "explication": "Exemple : « je reconnais ce coin, on n’est pas perdus ».",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Quelle expérience illustre la conformité au groupe, laquelle l’obéissance à l’autorité ?",
+     "options": [
+      "Asch pour le groupe, Milgram pour l’autorité",
+      "Milgram pour le groupe, Asch pour l’autorité",
+      "Asch pour le groupe comme pour l’autorité",
+      "Milgram pour le groupe comme pour l’autorité"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Asch pour le groupe, Milgram pour l’autorité",
+     "explication": "Asch : conformité au groupe ; Milgram : conformité à l’autorité.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Étude Oklahoma City–New Orleans : que montre la complaisance envers le système d’aide ?",
+     "options": [
+      "La moitié du groupe aidé suit la route proposée ou la corrige à peine",
+      "Tous les équipages du groupe aidé rejettent la route proposée par le système",
+      "Les équipages avec météo standard choisissent la route la plus mauvaise",
+      "Le système suggère une route optimale que les pilotes améliorent nettement"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "La moitié du groupe aidé suit la route proposée ou la corrige à peine",
+     "explication": "L’aide peut devenir un handicap par excès de confiance.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Le risque interne est…",
+     "options": [
+      "Un jugement personnel situé",
+      "Le danger objectif de la situation, admis par tous",
+      "Un risque calculable à partir de statistiques",
+      "Un risque imaginaire lié aux phobies et aux craintes"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Un jugement personnel situé",
+     "explication": "Le risque externe est le danger objectif, communément admis.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Risque interne ET externe forts : que faut-il ?",
+     "options": [
+      "Anticipation et préparation obligatoires de la décision",
+      "Engagement maximal immédiat, sans préparation",
+      "Engagement minimal et politique de porte ouverte",
+      "Toutes les stratégies sont acceptables ici"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Anticipation et préparation obligatoires de la décision",
+     "explication": "Novice trop engagé → panique ; expert insuffisamment engagé → viscosité mentale.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Le stress est défini comme…",
+     "options": [
+      "Une réponse d’activation normale à un changement brutal",
+      "Un trouble anxieux lié à une source identifiée",
+      "Une baisse de motivation après un échec répété",
+      "Un trait de personnalité propre à chaque opérateur"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Une réponse d’activation normale à un changement brutal",
+     "explication": "Sans source identifiable, on parle d’anxiété.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Les 3 phases de Selye (1936) ?",
+     "options": [
+      "Alarme (adrénaline), résistance (cortisol), épuisement",
+      "Alarme (cortisol), résistance (adrénaline), épuisement",
+      "Résistance (cortisol), alarme (adrénaline), épuisement",
+      "Alarme (adrénaline), épuisement, résistance"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Alarme (adrénaline), résistance (cortisol), épuisement",
+     "explication": "Le cortisol prolonge l’effet de l’adrénaline.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Régression archaïque : quel effet du stress dépassé ?",
+     "options": [
+      "Oubli des acquis récents au profit des anciens",
+      "Polarisation sur un seul aspect du problème",
+      "Agir vite à tout prix, au risque de gestes inutiles",
+      "Perte d’hypothèses et recherche répétée des mêmes infos"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Oubli des acquis récents au profit des anciens",
+     "explication": "Avion précédent, langue maternelle : on revient aux acquis anciens.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Conseil du cours pour gérer le stress « pendant » l’action ?",
+     "options": [
+      "Faire simple, coller aux procédures, changer après deux essais",
+      "Insister sur la même solution jusqu’au succès",
+      "Multiplier les actions pour reprendre la main",
+      "Travailler seul pour limiter la contagion du stress"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Faire simple, coller aux procédures, changer après deux essais",
+     "explication": "Avant : entraînement et préparation ; après : s’expliquer, dédramatiser.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Formule du Rendement d’Apprentissage (RA) ?",
+     "options": [
+      "Amélioration de la performance / Investissement d’apprentissage",
+      "Investissement d’apprentissage / Amélioration de la performance",
+      "Performance atteinte × Temps d’apprentissage",
+      "Motivation intrinsèque − Motivation extrinsèque"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Amélioration de la performance / Investissement d’apprentissage",
+     "explication": "Si le RA n’est pas identifiable, l’opérateur peut ne jamais faire l’effort d’apprendre.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Être payé pour jouer du piano par plaisir provoque…",
+     "options": [
+      "Une baisse de la motivation intrinsèque",
+      "Une hausse de la motivation intrinsèque",
+      "Aucun effet sur la motivation",
+      "Une hausse de l’autodétermination"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Une baisse de la motivation intrinsèque",
+     "explication": "La récompense intérieure est remplacée par une extérieure.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Résignation : on se résigne si l’on attribue l’échec à une cause…",
+     "options": [
+      "Permanente, généralisée aux situations similaires et d’une valeur stable",
+      "Temporaire, limitée à la tâche et modifiable par l’effort",
+      "Toujours externe, sans lien avec les compétences de la personne",
+      "Inconnue, en l’absence de retour sur le résultat obtenu"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Permanente, généralisée aux situations similaires et d’une valeur stable",
+     "explication": "C’est une perte de contrôle perçue (« je serai toujours nul »).",
+     "image": null,
+     "contexte": null
+    }
+   ]
+  },
+  {
+   "id": "ihm4",
+   "groupe": "ihm",
+   "nom": "IHM · IA, innovation, UX, modularité",
+   "emoji": "🚀",
+   "sujet": null,
+   "questions": [
+    {
+     "question": "Pourquoi l’IA a-t-elle les mêmes limites que les autres artefacts ?",
+     "options": [
+      "Variabilité, faillibilité, interface et détournement possible, comme tout artefact",
+      "Aucune limite particulière, car elle apprend de ses propres erreurs (ML)",
+      "Les mêmes limites que l’humain, car elle est entraînée sur ses données",
+      "Des limites propres à la technique, sans lien avec l’usage"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Variabilité, faillibilité, interface et détournement possible, comme tout artefact",
+     "explication": "L’Homme est au centre de tout, y compris dans l’IA.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Pourquoi parler d’AIA plutôt que d’IA ?",
+     "options": [
+      "Assistant Intelligent Artificiel, utile à l’opérateur",
+      "Algorithme d’Intelligence Avancée, plus performant que l’humain",
+      "Automate Intelligent Autonome, qui remplace l’opérateur",
+      "Assistance Informatique Adaptative pour traiter les données"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Assistant Intelligent Artificiel, utile à l’opérateur",
+     "explication": "Aussi : l’IA comme outil face à la complexité, et une « cyber psychology ».",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Courbe de Gauss de la performance humaine :",
+     "options": [
+      "Le ML reproduit la partie droite, le FH cherche à comprendre la partie gauche",
+      "Le ML reproduit la partie gauche, le FH cherche à comprendre la partie droite",
+      "Le ML et le FH visent tous deux la moyenne de la performance humaine",
+      "Le ML étudie les erreurs, le FH les réussites de la performance humaine"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Le ML reproduit la partie droite, le FH cherche à comprendre la partie gauche",
+     "explication": "La performance humaine est mieux documentée en erreurs qu’en récupérations.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Idée → marché, bench-marking : si l’on ne peut faire ni mieux ni moins cher que l’existant ?",
+     "options": [
+      "Arrêt immédiat : personne ne veut d’un produit moins bien ou plus cher",
+      "On poursuit en visant une niche, même sans avantage clair",
+      "On baisse le prix pour compenser, quitte à réduire la qualité",
+      "On ajoute des fonctions pour se différencier, sans analyser le besoin"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Arrêt immédiat : personne ne veut d’un produit moins bien ou plus cher",
+     "explication": "Le projet peut s’arrêter là, ce n’est pas la fin du monde.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Formule de rentabilité du cours ?",
+     "options": [
+      "(NbVentes × PV) − (Cdev + Cprod × NbVentes)",
+      "(NbVentes × PV) − (Cdev × NbVentes + Cprod)",
+      "(NbVentes × Cprod) − (Cdev + PV × NbVentes)",
+      "(NbVentes + PV) −"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "(NbVentes × PV) − (Cdev + Cprod × NbVentes)",
+     "explication": "Les coûts de production sont proportionnels aux ventes ; le développement est payé une fois.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Pour le premier produit, par quoi commencer ?",
+     "options": [
+      "Le verrou le plus difficile, quitte à ce qu’il soit d’usage, pour atteindre TRL 6",
+      "Le verrou le plus simple, pour avancer vite et rassurer le client (TRL 3)",
+      "La production en série, pour réduire le coût de chaque exemplaire",
+      "La campagne de communication, pour valider la valeur auprès du marché"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Le verrou le plus difficile, quitte à ce qu’il soit d’usage, pour atteindre TRL 6",
+     "explication": "Ne pas continuer si le plus gros verrou n’est pas levé (perte sèche).",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "VUBI2F : que signifient les quatre premières lettres ?",
+     "options": [
+      "Valeur, Usage, Business model, Interaction",
+      "Vitesse, Utilité, Budget, Innovation",
+      "Version, Usage, Besoin, Industrialisation",
+      "Valeur, Utilisateur, Brevet, Intégration"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Valeur, Usage, Business model, Interaction",
+     "explication": "Puis F de quoi il est fait, F comment il fonctionne.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "En phase d’incubation, qu’identifie-t-on ?",
+     "options": [
+      "Ce qui peut tuer l’idée : faisabilité, viabilité, désirabilité",
+      "Le logo, le nom et l’identité visuelle du produit",
+      "La structure de l’entreprise et ses process",
+      "Les concurrents et le prix de vente final"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Ce qui peut tuer l’idée : faisabilité, viabilité, désirabilité",
+     "explication": "Proof of concept, MVP, growth hacking : une expérimentation rapide par « killer ».",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Les 4 phases du Hook Canvas (Nir Eyal) ?",
+     "options": [
+      "Déclencheur, Action, Récompense variable, Investissement",
+      "Désir, Achat, Fidélité, Recommandation au réseau",
+      "Action, Réaction, Récompense, Répétition du cycle",
+      "Information, Décision, Action, Feedback utilisateur"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Déclencheur, Action, Récompense variable, Investissement",
+     "explication": "Elles se répètent en boucle : habitudes, automatismes, parfois addictions.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Déclencheurs internes vs externes dans le Hook Canvas ?",
+     "options": [
+      "Internes : solitude, ennui, FOMO ; externes : publicité, notifications",
+      "Internes : notifications, publicité ; externes : solitude, ennui, FOMO",
+      "Internes : likes reçus ; externes : récompense variable",
+      "Internes et externes sont des synonymes de motivation (intrinsèque / extrinsèque)"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Internes : solitude, ennui, FOMO ; externes : publicité, notifications",
+     "explication": "Les internes tirent vers l’appli, les externes poussent.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Phase « Investissement » du Hook Canvas :",
+     "options": [
+      "Plus on utilise, plus on stocke de valeur",
+      "Le produit se dévalue avec l’usage",
+      "L’utilisateur paie pour retirer les publicités",
+      "L’application supprime les données inutiles"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Plus on utilise, plus on stocke de valeur",
+     "explication": "Profil, abonnements, posts : la valeur s’accumule.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "La modularité est pertinente quand…",
+     "options": [
+      "L’usage ou l’environnement l’exige, à moindre coût",
+      "On veut prévoir toutes les évolutions possibles",
+      "On ne connaît pas les besoins des utilisateurs",
+      "Le cœur doit rester figé pour la compatibilité"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "L’usage ou l’environnement l’exige, à moindre coût",
+     "explication": "Elle exige aussi de maîtriser la variabilité prévisible.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Pourquoi la modularité ne marche-t-elle pas toujours (ex. Phonebloks) ?",
+     "options": [
+      "Prévision peu fiable, cœur vite dépassé, I/O datées, overdesign coûteux",
+      "Modules trop légers, qui se détachent et augmentent l’e-waste",
+      "Utilisateurs refusant de choisir leurs composants, par manque de motivation",
+      "Normes interdisant les connecteurs déconnectables sur les téléphones"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Prévision peu fiable, cœur vite dépassé, I/O datées, overdesign coûteux",
+     "explication": "Phonebloks : méga flop ; la prévision est une « boule de cristal ».",
+     "image": null,
+     "contexte": null
+    }
+   ]
+  },
+  {
+   "id": "ihm5",
+   "groupe": "ihm",
+   "nom": "IHM · Schémas du cours",
+   "emoji": "🖼️",
+   "sujet": null,
+   "questions": [
+    {
+     "question": "Sur ce schéma, que se passe-t-il pendant la phase 2 (résistance) ?",
+     "options": [
+      "Le niveau de mobilisation reste élevé, maintenu par le cortisol",
+      "Le niveau de mobilisation retombe sous la résistance normale",
+      "Le niveau de mobilisation chute brutalement avant la remontée",
+      "Le niveau de mobilisation revient au niveau normal"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Le niveau de mobilisation reste élevé, maintenu par le cortisol",
+     "explication": "Phase 1 : adrénaline ; phase 2 : cortisol ; phase 3 : épuisement.",
+     "image": "selye",
+     "contexte": null
+    },
+    {
+     "question": "Que représente la courbe qui passe sous le niveau de résistance normal, à droite du schéma ?",
+     "options": [
+      "L’épuisement, si la désadaptation perdure",
+      "L’alarme, déclenchée par l’adrénaline",
+      "La résistance, prolongée par le cortisol",
+      "La récupération, après l’agent stresseur"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "L’épuisement, si la désadaptation perdure",
+     "explication": "Phase 3 du syndrome d’adaptation (Selye, 1936).",
+     "image": "selye",
+     "contexte": null
+    },
+    {
+     "question": "Sur la courbe stress-performance, que représente le point orange ?",
+     "options": [
+      "Le breakpoint, au-delà duquel la performance chute",
+      "Le niveau de stress optimal, identique pour tous",
+      "Le début de l’activation et de la motivation",
+      "Le niveau où la fatigue supprime l’effet du stress"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Le breakpoint, au-delà duquel la performance chute",
+     "explication": "Chacun a intérêt à connaître ses limites.",
+     "image": "uinv",
+     "contexte": null
+    },
+    {
+     "question": "Dans la matrice, quel profil occupe le quadrant « risque externe fort, risque interne faible », et quel est le danger ?",
+     "options": [
+      "L’expert : le danger est un engagement insuffisant",
+      "Le novice : le danger est un engagement trop fort",
+      "L’expert : le danger est un engagement trop fort",
+      "Le novice : le danger est un engagement insuffisant"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "L’expert : le danger est un engagement insuffisant",
+     "explication": "Pour l’expert, on vise un engagement maximal.",
+     "image": "risque",
+     "contexte": null
+    },
+    {
+     "question": "Quel est le quadrant où les risques interne ET externe sont forts, et que faut-il y faire ?",
+     "options": [
+      "En haut à droite : anticipation et préparation obligatoires",
+      "En haut à gauche : engagement minimum, porte ouverte",
+      "En bas à droite : engagement maximum souhaitable",
+      "En bas à gauche : toutes stratégies acceptables"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "En haut à droite : anticipation et préparation obligatoires",
+     "explication": "Sinon : décisions pauvres en série, hyperactivité, panique.",
+     "image": "risque",
+     "contexte": null
+    },
+    {
+     "question": "Dans le modèle ARTFUL, quelle est la troisième question posée ?",
+     "options": [
+      "« Autre solution effectivement disponible ? »",
+      "« Problème dans la poursuite du but ? »",
+      "« Temps disponible pour évoquer une solution alternative ? »",
+      "« Problème en choisissant la solution alternative ? »"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "« Autre solution effectivement disponible ? »",
+     "explication": "Ordre : problème dans la poursuite du but, temps disponible, autre solution disponible, problème avec cette solution.",
+     "image": "artful",
+     "contexte": null
+    },
+    {
+     "question": "Sur ce schéma, quel niveau correspond au coût cognitif le plus élevé (processus d’analyse consciente) ?",
+     "options": [
+      "Knowledge",
+      "Skills",
+      "Rules",
+      "Aucun : le coût est identique pour les trois niveaux"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Knowledge",
+     "explication": "Skills : pattern stocké ; Knowledge : processus analytique conscient.",
+     "image": "rasmussen",
+     "contexte": null
+    },
+    {
+     "question": "Sur ce schéma, que représente PR (à gauche, noté ∞) ?",
+     "options": [
+      "Le punctum remotum, où l’œil n’accommode plus",
+      "Le punctum proximum, plus petite distance nette",
+      "La plage de distances où l’image est floue",
+      "La distance de collimation d’un HUD ou d’un HMD"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Le punctum remotum, où l’œil n’accommode plus",
+     "explication": "PP (≈ 25 cm pour l’œil normal) et PR encadrent la zone d’accommodation.",
+     "image": "accom",
+     "contexte": null
+    },
+    {
+     "question": "Selon la formule de disparité de B (f − b) = e/2 · (1/d − 1/d′), que devient la disparité si l’écartement e double (d et d′ inchangés) ?",
+     "options": [
+      "Elle double",
+      "Elle est divisée par 2",
+      "Elle reste identique",
+      "Elle est multipliée par 4"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Elle double",
+     "explication": "D’où l’effet de sur-écartement des capteurs sur la perception des distances.",
+     "image": "binoc",
+     "contexte": null
+    },
+    {
+     "question": "Sur ce graphique de densité de récepteurs, où se trouve le pic des cônes ?",
+     "options": [
+      "Au centre (0°), dans la fovéa",
+      "Vers 20° côté temporal",
+      "Vers 80° côté nasal",
+      "Sur toute la rétine, à densité constante"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Au centre (0°), dans la fovéa",
+     "explication": "Pas de bâtonnets au centre ; ils culminent vers 20° d’excentricité.",
+     "image": "densite",
+     "contexte": null
+    },
+    {
+     "question": "Sur ce graphique (seuil de luminosité selon la longueur d’onde, de 400 à 700 nm), où les deux courbes se rejoignent-elles ?",
+     "options": [
+      "Vers 650–700 nm, dans le rouge : le rouge n’est jamais perçu en gris",
+      "Vers 400 nm, dans le violet : le violet n’est jamais perçu en gris",
+      "Vers 550 nm, dans le vert : là où l’œil est le plus sensible",
+      "Elles ne se rejoignent jamais : l’intervalle est constant"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Vers 650–700 nm, dans le rouge : le rouge n’est jamais perçu en gris",
+     "explication": "L’intervalle photochromatique s’annule dans le rouge, d’où l’usage du rouge pour les alarmes.",
+     "image": "photo2",
+     "contexte": null
+    },
+    {
+     "question": "Dans la rangée du haut de ce schéma (cycle de renversements), que fait le cerveau ?",
+     "options": [
+      "Il reconstruit alternativement deux cohérences",
+      "Il éteint alternativement l’un des deux yeux",
+      "Il fusionne les deux images en une image stable",
+      "Il ignore définitivement l’œil non dominant"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Il reconstruit alternativement deux cohérences",
+     "explication": "La rangée du bas illustre le cycle d’extinction cognitive.",
+     "image": "rivalite",
+     "contexte": null
+    },
+    {
+     "question": "Dans le Hook Canvas, quelle phase suit la récompense variable ?",
+     "options": [
+      "L’investissement",
+      "Le déclencheur",
+      "L’action",
+      "Le désabonnement"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "L’investissement",
+     "explication": "Boucle : déclencheur, action, récompense variable, investissement, puis de nouveau déclencheur.",
+     "image": "hook",
+     "contexte": null
+    },
+    {
+     "question": "Sur le schéma de la décision sous contrainte de temps, quelles conditions mènent à l’exécution ?",
+     "options": [
+      "Représentation conforme ET évaluation de la solution satisfaisante",
+      "Première interprétation trouvée ET butée temporelle atteinte",
+      "Le chef valide la solution ET l’équipe est d’accord",
+      "Solution optimale ET coût d’exécution nul"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Représentation conforme ET évaluation de la solution satisfaisante",
+     "explication": "Sinon : changement d’interprétation ou de solution, puis boucle du stress.",
+     "image": "decision",
+     "contexte": null
+    }
+   ]
+  },
+  {
+   "id": "ia1",
+   "groupe": "ia",
+   "nom": "IA · Recherche de chemin (Dijkstra, A*)",
+   "emoji": "🧭",
+   "sujet": null,
+   "questions": [
+    {
+     "question": "Dijkstra cherche le plus court chemin entre D et E. Quand peut-on arrêter l’algorithme ?",
+     "options": [
+      "Dès que E passe dans les sommets fermés",
+      "Dès que E apparaît dans les sommets ouverts",
+      "Dès qu’un premier chemin de D vers E est trouvé",
+      "Quand tous les sommets du graphe sont fermés"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Dès que E passe dans les sommets fermés",
+     "explication": "Un sommet fermé a sa distance minimale définitivement connue : c’est la condition d’arrêt.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Dans Dijkstra, que contiennent F (fermés) et O (ouverts) ?",
+     "options": [
+      "F : distances définitives ; O : sommets découverts à traiter",
+      "F : sommets découverts à traiter ; O : distances définitives",
+      "F : sommets du chemin final ; O : sommets hors du chemin",
+      "F : sommets sans voisin ; O : sommets avec des voisins"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "F : distances définitives ; O : sommets découverts à traiter",
+     "explication": "À chaque étape, on ferme le sommet ouvert de distance minimale.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "D → A coûte 5, D → B coûte 6, A → C coûte 4, B → C coûte 2. C est d’abord atteint avec la distance 9 (via A), puis sa distance passe à 8. Pourquoi ?",
+     "options": [
+      "En fermant B, on trouve un chemin plus court vers C, via B",
+      "C a été fermé deux fois avec deux distances différentes",
+      "B est un prédécesseur de A, ce qui raccourcit le trajet de C",
+      "L’algorithme corrige une erreur d’arrondi sur la distance de C"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "En fermant B, on trouve un chemin plus court vers C, via B",
+     "explication": "6 + 2 = 8 < 9 : la distance de C est mise à jour et son prédécesseur devient B.",
+     "image": "dijkstra",
+     "contexte": null
+    },
+    {
+     "question": "Dijkstra donne-t-il toujours le plus court chemin si certains arcs ont un coût négatif ?",
+     "options": [
+      "Non, car un sommet déjà fermé n’est plus jamais mis à jour",
+      "Oui, car il explore tous les chemins possibles du graphe",
+      "Oui, mais seulement si le graphe est orienté et connexe",
+      "Non, car la distance totale devient forcément nulle"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Non, car un sommet déjà fermé n’est plus jamais mis à jour",
+     "explication": "Contre-exemple : un arc FE de coût −10 ; E est fermé avant que le chemin D, A, F, E soit envisagé.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Quelle est la différence entre A* et Dijkstra ?",
+     "options": [
+      "A* minimise g + h, Dijkstra est le cas particulier h = 0",
+      "A* minimise h seul, Dijkstra minimise g seul",
+      "A* explore tous les chemins, Dijkstra en explore un seul",
+      "A* accepte les coûts négatifs, Dijkstra les refuse"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "A* minimise g + h, Dijkstra est le cas particulier h = 0",
+     "explication": "g = coût déjà parcouru ; h = estimation du coût restant.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Une heuristique A* est dite admissible lorsque…",
+     "options": [
+      "Elle ne surestime jamais le coût restant réel",
+      "Elle est toujours égale à la distance réelle restante",
+      "Elle surestime un peu la distance pour gagner du temps",
+      "Elle ne dépend que du sommet de départ du graphe"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Elle ne surestime jamais le coût restant réel",
+     "explication": "Plus h est proche de la vraie distance en restant inférieure, plus la recherche est efficace.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Grille : déplacements en 8 directions, coût 1 en ligne droite et 1,414 en diagonale. Quelle est la meilleure heuristique admissible ?",
+     "options": [
+      "Diagonales d’abord, puis le reste en ligne droite",
+      "Distance de Manhattan, somme des deux écarts",
+      "1,414 fois le plus grand des deux écarts en x ou y",
+      "1,414 fois la somme des deux écarts en x et y"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Diagonales d’abord, puis le reste en ligne droite",
+     "explication": "1,414 × min(|Δx|,|Δy|) + (max − min). Les autres peuvent surestimer le coût réel.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Pourquoi la distance à vol d’oiseau √(Δx² + Δy²) est-elle une heuristique admissible ?",
+     "options": [
+      "La ligne droite est le plus court chemin possible",
+      "Elle est égale à la distance réelle à chaque étape",
+      "Elle est toujours supérieure au coût réel du trajet",
+      "Elle ne dépend pas de la position d’arrivée"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "La ligne droite est le plus court chemin possible",
+     "explication": "Le chemin réel ne peut pas être plus court qu’une ligne droite. Elle est admissible mais moins précise.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Quelle condition faut-il pour autoriser un déplacement diagonal entre deux cases A et B ?",
+     "options": [
+      "Les deux cases voisines communes à A et B doivent être libres",
+      "Seule la case d’arrivée B doit être libre pour passer",
+      "Aucune condition particulière : la diagonale passe toujours",
+      "La case de départ A doit se trouver au bord de la grille"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Les deux cases voisines communes à A et B doivent être libres",
+     "explication": "Sinon, le robot risque de toucher un obstacle en passant.",
+     "image": "diag",
+     "contexte": null
+    },
+    {
+     "question": "Pourquoi la taille des cases de la grille correspond-elle à celle de l’objet à déplacer ?",
+     "options": [
+      "Les parties de l’objet qui dépassent pourraient heurter des obstacles",
+      "Le calcul du chemin deviendrait impossible avec des cases petites",
+      "Les déplacements diagonaux seraient interdits sur la grille",
+      "Le coût de chaque déplacement ne serait plus égal à 1"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Les parties de l’objet qui dépassent pourraient heurter des obstacles",
+     "explication": "Une case est inaccessible dès qu’elle contient un obstacle, même partiel.",
+     "image": null,
+     "contexte": null
+    }
+   ]
+  },
+  {
+   "id": "ia2",
+   "groupe": "ia",
+   "nom": "IA · Modélisation et contraintes",
+   "emoji": "🧩",
+   "sujet": null,
+   "questions": [
+    {
+     "question": "Voyageur de commerce : que caractérise un état de l’espace d’états ?",
+     "options": [
+      "La ville courante et l’ensemble des villes déjà visitées",
+      "La ville courante et la distance totale parcourue",
+      "Le nombre de villes restantes et la ville de départ",
+      "La distance totale parcourue, sans autre information"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "La ville courante et l’ensemble des villes déjà visitées",
+     "explication": "Être en A sans rien visiter est très différent d’être en A en ayant tout visité : la position ne suffit pas.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Voyageur de commerce avec retour au départ : comment est caractérisé l’état final ?",
+     "options": [
+      "Toutes les villes sont visitées et le voyageur est revenu au départ",
+      "Le voyageur se trouve dans la dernière ville de la liste des villes",
+      "Le voyageur a parcouru exactement n routes au total",
+      "Le voyageur se trouve dans la ville la plus éloignée du départ"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Toutes les villes sont visitées et le voyageur est revenu au départ",
+     "explication": "Il faut distinguer « toutes visitées » de « toutes visitées et de retour au départ ».",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Voyageur de commerce : comment obtient-on les états successeurs d’un état ?",
+     "options": [
+      "Une transition par route sortante, au coût de sa longueur",
+      "On supprime la ville courante du réseau, puis on recommence",
+      "On tire au hasard une ville non encore visitée du réseau",
+      "On ajoute à l’état toutes les villes voisines en même temps"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Une transition par route sortante, au coût de sa longueur",
+     "explication": "Pour chaque route : nouvel état = ville voisine, ajoutée aux villes visitées, coût = longueur de la route.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Parking du voiturier (5 × 5 places) : qu’est-ce qui caractérise un état ?",
+     "options": [
+      "La position de toutes les voitures sur la grille",
+      "La position de la voiture à sortir uniquement",
+      "Le nombre total de voitures déjà déplacées",
+      "La position du voiturier dans le parking"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "La position de toutes les voitures sur la grille",
+     "explication": "Le but : amener la voiture recherchée en E3. L’état initial est la configuration de départ.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Parking du voiturier : quels sont les coûts de transition ?",
+     "options": [
+      "Horizontal : 1 minute, peu importe la distance ; vertical : 2 minutes par rangée",
+      "Horizontal : 1 minute par colonne traversée ; vertical : 2 minutes par rangée",
+      "Horizontal : 2 minutes, peu importe la distance ; vertical : 1 minute par rangée",
+      "Tout déplacement coûte 1 minute, peu importe la direction et la distance"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Horizontal : 1 minute, peu importe la distance ; vertical : 2 minutes par rangée",
+     "explication": "Les temps pour sortir d’une voiture et en rejoindre une autre sont négligeables.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Parmi ces problèmes, lesquels sont des problèmes de satisfaction de contraintes ? (a) résoudre un Sudoku, (b) plus court chemin dans un graphe, (c) colorier une carte en 4 couleurs sans pays voisins de même couleur",
+     "options": [
+      "(a) et (c)",
+      "(a) et (b)",
+      "(b) et (c)",
+      "(a), (b) et (c)"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "(a) et (c)",
+     "explication": "CSP : des variables à valuer, des contraintes à respecter. Un plus court chemin est un problème d’optimisation de coût.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "DEUX + SEPT = NEUF (chaque lettre est un chiffre différent) : de quel type de problème s’agit-il ?",
+     "options": [
+      "Un problème de satisfaction de contraintes",
+      "Un problème de plus court chemin dans un graphe",
+      "Un problème de jeu à deux joueurs avec MinMax",
+      "Un problème d’optimisation par algorithme génétique"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Un problème de satisfaction de contraintes",
+     "explication": "Variables : D, E, U, X, S, P, T, N, F ; valeurs de 0 à 9, toutes différentes. Comme les 8 reines ou le Sudoku.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "DEUX + SEPT = NEUF : quelle variable est la plus contrainte ?",
+     "options": [
+      "E, qui ne peut valoir que 0 ou 9",
+      "D, qui doit forcément être égal à N",
+      "X, qui doit forcément valoir 0 ou 1",
+      "U, qui doit forcément être égal à P"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "E, qui ne peut valoir que 0 ou 9",
+     "explication": "E + E + retenue = E modulo 10 n’admet que 0 ou 9 ; viennent ensuite T, X et F.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Quelle est la méthode générale de résolution d’un CSP vue en cours ?",
+     "options": [
+      "Variable la plus contrainte d’abord, valeur compatible, retour arrière si besoin",
+      "Toutes les combinaisons de valeurs, sans vérifier les contraintes avant la fin",
+      "Variable la moins contrainte d’abord, valeur choisie au hasard sans retour arrière",
+      "Plus court chemin entre l’état initial et la solution, avec Dijkstra"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Variable la plus contrainte d’abord, valeur compatible, retour arrière si besoin",
+     "explication": "Parcours de l’espace d’états en profondeur ; la variable la plus contrainte réduit le branchement.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Énigme du mot de 5 lettres : quel est l’état initial proposé ?",
+     "options": [
+      "Un tableau de 5 cases, toutes à « ? »",
+      "Un tableau de 26 entiers comptant les lettres",
+      "Une liste vide de mots à remplir au fur et à mesure",
+      "Un tableau de 5 mots tirés au hasard"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Un tableau de 5 cases, toutes à « ? »",
+     "explication": "L’état final est un tableau de 5 lettres, toutes différentes de « ? » et compatibles avec les contraintes.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Pour l’énigme du mot de 5 lettres, quelle stratégie améliore le choix de la case à remplir ?",
+     "options": [
+      "Choisir la colonne qui a le moins de lettres possibles",
+      "Toujours commencer par la dernière colonne du mot",
+      "Choisir la colonne qui a le plus de lettres possibles",
+      "Remplir les colonnes dans un ordre aléatoire fixé"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Choisir la colonne qui a le moins de lettres possibles",
+     "explication": "Moins de choix signifie plus de contraintes : c’est la colonne la plus contrainte.",
+     "image": null,
+     "contexte": null
+    }
+   ]
+  },
+  {
+   "id": "ia3",
+   "groupe": "ia",
+   "nom": "IA · Jeux à 2 joueurs et robotique",
+   "emoji": "🤖",
+   "sujet": null,
+   "questions": [
+    {
+     "question": "Quel algorithme permet de faire jouer une IA contre une personne au jeu de Dames ?",
+     "options": [
+      "MinMax : évaluer les feuilles, puis maximiser et minimiser en remontant",
+      "A* : chercher le plus court chemin jusqu’à une position gagnante",
+      "Dijkstra : fermer successivement les positions de moindre coût",
+      "Génétique : faire évoluer une population de parties au hasard"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "MinMax : évaluer les feuilles, puis maximiser et minimiser en remontant",
+     "explication": "On explore l’arbre des coups à une profondeur donnée ; l’adversaire est supposé jouer au mieux pour lui.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Arbre MinMax : après chaque coup, l’adversaire choisit une réponse (nœuds du milieu), puis l’ordinateur choisit une feuille (note sur 10 pour l’ordinateur). Quel coup jouer, A ou B ?",
+     "options": [
+      "Le coup B, de valeur 5 contre 4 pour le coup A",
+      "Le coup A, de valeur 4 contre 3 pour le coup B",
+      "Le coup A, de valeur 9 contre 6 pour le coup B",
+      "Le coup B, de valeur 6 contre 9 pour le coup A"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Le coup B, de valeur 5 contre 4 pour le coup A",
+     "explication": "Nœuds du milieu (max des feuilles) : A = 4, 9, 8 ; B = 5, 6, 6. La racine prend le min : A = 4, B = 5.",
+     "image": "minmax",
+     "contexte": null
+    },
+    {
+     "question": "À quoi sert l’élagage alpha-bêta ajouté à MinMax ?",
+     "options": [
+      "Ignorer les branches qui ne changent pas le résultat",
+      "Remplacer l’évaluation des feuilles par un tirage aléatoire",
+      "Augmenter la profondeur de l’arbre sans calcul en plus",
+      "Transformer MinMax en une recherche de plus court chemin"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Ignorer les branches qui ne changent pas le résultat",
+     "explication": "On gagne du temps ; le résultat de MinMax est inchangé.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Combien de degrés de liberté faut-il à un bras manipulateur pour prendre un objet à n’importe quelle position et orientation ?",
+     "options": [
+      "6 : trois pour la position et trois pour l’orientation",
+      "3 : un degré de liberté par axe de l’espace",
+      "4 : trois pour la position et un pour la rotation",
+      "9 : trois par axe, pour chacune des rotations"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "6 : trois pour la position et trois pour l’orientation",
+     "explication": "Position et orientation d’un solide dans l’espace : 6 degrés de liberté.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Qu’est-ce qu’un LIDAR ?",
+     "options": [
+      "Un capteur laser qui mesure des distances par temps de vol",
+      "Un capteur de contact qui mesure la pression au sol",
+      "Un capteur à roues codeuses qui mesure la vitesse",
+      "Un gyroscope qui donne l’orientation du robot"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Un capteur laser qui mesure des distances par temps de vol",
+     "explication": "LIDAR : Light Detection And Ranging, souvent avec balayage de l’environnement.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Qu’est-ce que l’odométrie ?",
+     "options": [
+      "Estimer la position à partir de la rotation des roues",
+      "Mesurer la distance aux obstacles avec un laser",
+      "Reconnaître des formes à partir d’une caméra",
+      "Calculer le plus court chemin dans un graphe"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Estimer la position à partir de la rotation des roues",
+     "explication": "Elle dérive avec le temps : le glissement des roues et les erreurs s’accumulent.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Comment un capteur à ultrasons mesure-t-il la distance à un obstacle ?",
+     "options": [
+      "Par le temps d’aller-retour d’une onde sonore",
+      "Par l’intensité du courant électrique qu’il reçoit",
+      "Par l’angle de rotation d’une roue codeuse",
+      "Par la couleur de l’obstacle sur une image"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Par le temps d’aller-retour d’une onde sonore",
+     "explication": "Même principe de temps de vol que le LIDAR, mais avec le son.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Pourquoi l’odométrie seule devient-elle imprécise au bout d’un certain temps ?",
+     "options": [
+      "Les petites erreurs s’additionnent à chaque déplacement",
+      "Les capteurs des roues s’usent au bout de quelques minutes",
+      "L’odométrie ne fonctionne qu’en ligne droite, sans virage",
+      "Elle mesure seulement la vitesse, jamais la position"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Les petites erreurs s’additionnent à chaque déplacement",
+     "explication": "On la corrige avec d’autres capteurs : LIDAR, balises, caméra.",
+     "image": null,
+     "contexte": null
+    }
+   ]
+  },
+  {
+   "id": "ia4",
+   "groupe": "ia",
+   "nom": "IA · Algorithmes génétiques",
+   "emoji": "🧬",
+   "sujet": null,
+   "questions": [
+    {
+     "question": "Quel est le principe général d’un algorithme génétique ?",
+     "options": [
+      "Évaluer une population, garder les meilleurs, muter ou croiser, recommencer",
+      "Parcourir en profondeur l’arbre de toutes les solutions possibles",
+      "Calculer la solution optimale par une formule puis l’afficher",
+      "Améliorer pas à pas une solution unique tant que possible"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Évaluer une population, garder les meilleurs, muter ou croiser, recommencer",
+     "explication": "C’est une recherche locale, avec de multiples recherches simultanées.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Atterrisseur lunaire : quels sont les deux paramètres à optimiser ?",
+     "options": [
+      "La direction d et le coefficient de poussée k",
+      "La masse m et l’accélération de la gravité g",
+      "La position initiale et la vitesse initiale",
+      "Le temps de vol et la hauteur initiale"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "La direction d et le coefficient de poussée k",
+     "explication": "d entre 0° et 90°, k entre 1 et 2 : la poussée vaut k·m·g et doit dépasser le poids.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Atterrisseur lunaire : comment est défini le coût d’un vecteur (d, k) ?",
+     "options": [
+      "Le carré de la norme de la vitesse à l’impact",
+      "Le temps de vol écoulé avant l’impact sur le sol",
+      "La distance entre le point d’impact et le point de départ",
+      "La quantité de carburant consommée pendant la descente"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Le carré de la norme de la vitesse à l’impact",
+     "explication": "vx² + vy² : plus il est faible, meilleur est le vecteur. Un coût supérieur à 1 correspond à un crash.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Que fait-on d’un vecteur pour lequel l’engin n’atterrit jamais ?",
+     "options": [
+      "On lui attribue un coût arbitrairement grand",
+      "On lui attribue un coût nul pour le garder",
+      "On garde son coût calculé à la dernière position",
+      "On relance la simulation avec une autre masse"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "On lui attribue un coût arbitrairement grand",
+     "explication": "Dans le code, delta ≤ 0 signifie que y(t) = 0 n’a pas de solution : pas d’atterrissage.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Que fait l’étape de sélection ?",
+     "options": [
+      "Garder les meilleurs, de coût le plus faible",
+      "Supprimer les meilleurs pour garder de la diversité",
+      "Tirer au hasard la moitié de la population",
+      "Additionner tous les coûts pour calculer une moyenne"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Garder les meilleurs, de coût le plus faible",
+     "explication": "Par exemple 100 vecteurs gardés sur 1000 : les plus mauvais sont éliminés.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Comment est réalisée une mutation dans ce TP ?",
+     "options": [
+      "Copier un survivant et modifier d ou k de −3 % à +3 %",
+      "Échanger les valeurs de d et de k du même vecteur",
+      "Remplacer le vecteur par un nouveau tirage aléatoire",
+      "Supprimer la propriété d ou k du vecteur"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Copier un survivant et modifier d ou k de −3 % à +3 %",
+     "explication": "On répète jusqu’à retrouver n vecteurs.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Comment réalise-t-on un croisement entre deux vecteurs ?",
+     "options": [
+      "Prendre la direction de l’un et la poussée de l’autre",
+      "Faire la moyenne des coûts des deux vecteurs",
+      "Garder le meilleur des deux et supprimer le moins bon",
+      "Inverser le signe de d et de k dans les deux vecteurs"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Prendre la direction de l’un et la poussée de l’autre",
+     "explication": "On panache mutations et croisements, par exemple 50 % de chaque.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Pourquoi diminuer progressivement l’amplitude des mutations ?",
+     "options": [
+      "Affiner la solution quand on approche de l’optimum",
+      "Augmenter la diversité de la population au fil du temps",
+      "Réduire peu à peu la taille de la population",
+      "Éviter que le coût ne diminue trop vite"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Affiner la solution quand on approche de l’optimum",
+     "explication": "Près de l’optimum, de grosses modifications dégradent les bons vecteurs.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Comment résoudre le problème des 8 reines par un algorithme génétique ?",
+     "options": [
+      "Ligne de chaque reine ; coût = paires de reines en conflit",
+      "Case de chaque reine ; coût = distance au bord de l’échiquier",
+      "Chemin d’une reine ; coût = longueur du chemin parcouru",
+      "Couleur de chaque reine ; coût = nombre de couleurs utilisées"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Ligne de chaque reine ; coût = paires de reines en conflit",
+     "explication": "On cherche un coût nul. Mutation : changer la ligne d’une reine ; croisement : mélanger deux plateaux.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Comment trouver une solution approchée de ln(x) = 1/x avec un algorithme génétique ?",
+     "options": [
+      "Un réel x, et on minimise |ln(x) − 1/x|",
+      "Une fonction, et on maximise ln(x) × 1/x",
+      "Un entier, et on maximise la valeur de x",
+      "Un réel x, et on maximise |ln(x) − 1/x|"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Un réel x, et on minimise |ln(x) − 1/x|",
+     "explication": "Les meilleurs x annulent presque l’écart abs(ln x − 1/x).",
+     "image": null,
+     "contexte": null
+    }
+   ]
+  },
+  {
+   "id": "ia5",
+   "groupe": "ia",
+   "nom": "IA · TP reconnaissance des formes",
+   "emoji": "🔢",
+   "sujet": null,
+   "questions": [
+    {
+     "question": "Dans le TP, que signifient les relations « d » et « b » d’un graphe représentant un chiffre ?",
+     "options": [
+      "« d » : trait vers la droite ; « b » : trait vers le bas",
+      "« d » : trait vers le haut ; « b » : trait vers la gauche",
+      "« d » : début du trait ; « b » : bout du trait",
+      "« d » : diagonale ; « b » : bord de l’image"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "« d » : trait vers la droite ; « b » : trait vers le bas",
+     "explication": "Le graphe est orienté ; un nœud est une jonction ou une extrémité de trait.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Dans la matrice d’adjacence, que signifie « b » dans la case ligne 2, colonne 1 ?",
+     "options": [
+      "Un trait part du nœud 2 vers le bas, jusqu’au nœud 1",
+      "Un trait part du nœud 1 vers le bas, jusqu’au nœud 2",
+      "Le nœud 2 est situé à droite du nœud 1",
+      "Il existe deux relations entre les nœuds 1 et 2"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Un trait part du nœud 2 vers le bas, jusqu’au nœud 1",
+     "explication": "La ligne est le nœud de départ, la colonne le nœud d’arrivée.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Quand un nœud n est-il une extrémité gauche ?",
+     "options": [
+      "Un « d » sur sa ligne, aucun « b » sur sa ligne, rien sur sa colonne",
+      "Un « b » sur sa ligne, un « d » sur sa colonne, rien d’autre",
+      "Au moins trois relations sur sa ligne et aucune sur sa colonne",
+      "Un « d » sur sa colonne et aucune relation sur sa ligne"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Un « d » sur sa ligne, aucun « b » sur sa ligne, rien sur sa colonne",
+     "explication": "Aucun trait n’arrive sur lui et un seul trait en part, vers la droite.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Quel chiffre est le seul à avoir 3 extrémités gauches ?",
+     "options": [
+      "Le 3",
+      "Le 8",
+      "Le 4",
+      "Le 0"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Le 3",
+     "explication": "Autres informations : 3 extrémités verticales pour le 4, 2 pour le 1.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Quel chiffre est le seul à avoir 2 nœuds comportant 3 relations ?",
+     "options": [
+      "Le 8",
+      "Le 0",
+      "Le 6",
+      "Le 9"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Le 8",
+     "explication": "Dans la matrice du 8 donnée, ce sont les nœuds 2 et 4.",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Comment est organisé le fichier texte décrivant le graphe ?",
+     "options": [
+      "Nombre de nœuds, puis x, y et type pour chaque relation",
+      "La matrice complète, écrite ligne par ligne",
+      "Les coordonnées des pixels qui forment le chiffre",
+      "Un seul caractère par nœud, lu de gauche à droite"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Nombre de nœuds, puis x, y et type pour chaque relation",
+     "explication": "Chaque relation tient sur 3 lignes. Exemple pour un 1 : 3 nœuds, relations (0,1,b) et (1,2,b).",
+     "image": null,
+     "contexte": null
+    },
+    {
+     "question": "Pourquoi utilise-t-on ici des critères simples (nombre d’extrémités, de nœuds à 3 relations) ?",
+     "options": [
+      "Éviter la recherche d’isomorphisme de graphes, très complexe",
+      "Les chiffres sont écrits à la main, donc irréguliers",
+      "Le graphe n’est pas orienté, donc plus simple à lire",
+      "Les caractères sont trop petits pour une analyse précise"
+     ],
+     "bonne_reponse_index": 0,
+     "bonne_reponse": "Éviter la recherche d’isomorphisme de graphes, très complexe",
+     "explication": "Les chiffres sont écrits comme sur une montre à Leds : traits horizontaux ou verticaux.",
+     "image": null,
+     "contexte": null
+    }
+   ]
+  }
+ ]
+}
